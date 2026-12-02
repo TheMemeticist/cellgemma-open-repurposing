@@ -1,0 +1,37 @@
+cell_index,cancer_id,cancer_name,cohort,cell_line,depmap_model_id,requires_bbb,top_offpatent_generics_in_cell
+1,PED_GLIOMA_HGG,Pediatric High-Grade Glioma / CNS PNET (BBB-Penetrant),Pediatric,KNS-42,ACH-000622,True,Brimonidine; Nomegestrol; Atenolol; Moclobemide; Propranolol
+2,PED_GLIOMA_HGG,Pediatric High-Grade Glioma / CNS PNET (BBB-Penetrant),Pediatric,KG-1-C,ACH-000126,True,Pemirolast; Mofezolac; Moclobemide; Clopidogrel; Propanidid
+3,PED_GLIOMA_HGG,Pediatric High-Grade Glioma / CNS PNET (BBB-Penetrant),Pediatric,PFSK-1,ACH-001711,True,Nomegestrol; Triazolam; Mofezolac; Brimonidine; Etodolac
+4,PED_NEUROBLAST,High-Risk MYCN Neuroblastoma (Differentiation + GD2/B7-H3),Pediatric,IMR-32,ACH-000310,False,Hydroxyamphetamine Hydrobromide; Citalopram Hydrobromide; Bupropion Hydrobromide; Darifenacin Hydrobromide; Clopidogrel Hydrobromide
+5,PED_NEUROBLAST,High-Risk MYCN Neuroblastoma (Differentiation + GD2/B7-H3),Pediatric,SK-N-BE(2),ACH-000312,False,Bupropion Hydrobromide; Hydroxyamphetamine Hydrobromide; Citalopram Hydrobromide; Darifenacin Hydrobromide; Clopidogrel Hydrobromide
+6,PED_NEUROBLAST,High-Risk MYCN Neuroblastoma (Differentiation + GD2/B7-H3),Pediatric,KELLY,ACH-000259,False,Pitavastatin Calcium; Hydroxyamphetamine Hydrobromide; Carbinoxamine; Rimonabant; Bupropion Hydrobromide
+7,PED_OSTEOSARC,Metastatic Pediatric Osteosarcoma (B7-H3/GPNMB/MHC-I),Pediatric,U-2 OS,ACH-000364,False,Cefazolin Sodium; Furosemide; Metaproterenol; Atenolol; Sotalol
+8,PED_OSTEOSARC,Metastatic Pediatric Osteosarcoma (B7-H3/GPNMB/MHC-I),Pediatric,143B,ACH-001001,False,Cephaloglycin; Furosemide; Cloxacillin; Meglumine; Cefazolin
+9,PED_OSTEOSARC,Metastatic Pediatric Osteosarcoma (B7-H3/GPNMB/MHC-I),Pediatric,Saos-2,ACH-000410,False,Furosemide; Dicloxacillin; Labetalol; Etodolac; Piretanide
+10,PED_MEDULLO_G3,Group 3 MYC Medulloblastoma (BBB-Penetrant),Pediatric,D283 Med,ACH-000055,True,Moclobemide; Nomegestrol; Parecoxib; Clopidogrel; Tofacitinib
+11,PED_MEDULLO_G3,Group 3 MYC Medulloblastoma (BBB-Penetrant),Pediatric,D341 Med,ACH-000095,True,Moclobemide; Choline Fenofibrate; Dextromethorphan Hydrobromide; Megestrol Acetate; Hydroxyamphetamine Hydrobromide
+12,PED_MEDULLO_G3,Group 3 MYC Medulloblastoma (BBB-Penetrant),Pediatric,D425,ACH-001053,True,Nomegestrol; Parecoxib; Paroxetine; Moclobemide; Proglumide
+13,PED_EWING,Pediatric Ewing Sarcoma (EWSR1-FLI1 Reversal + Unmask),Pediatric,A-673,ACH-000052,False,Mannitol; Lactulose; Fludeoxyglucose; Pentetate Zinc Trisodium; Brimonidine Tartrate
+14,PED_EWING,Pediatric Ewing Sarcoma (EWSR1-FLI1 Reversal + Unmask),Pediatric,SK-N-MC,ACH-000039,False,Brimonidine Tartrate; Magnesium Citrate; Pentetate Zinc Trisodium; Letrozole; Brimonidine
+15,PED_EWING,Pediatric Ewing Sarcoma (EWSR1-FLI1 Reversal + Unmask),Pediatric,EW8,ACH-000499,False,Pentetate Zinc Trisodium; Levomefolate Calcium; Mafenide Acetate; Letrozole; Fluconazole
+16,PED_RHABDOMYO,Pediatric Rhabdomyosarcoma (Arrest + B7-H3/GPNMB),Pediatric,RH-30,ACH-000833,False,Brimonidine; Furosemide; Brimonidine Tartrate; Voriconazole; Folic Acid
+17,PED_RHABDOMYO,Pediatric Rhabdomyosarcoma (Arrest + B7-H3/GPNMB),Pediatric,RH-41,ACH-000100,False,Furosemide; Medrogestone; Voriconazole; Moexipril; Topiramate
+18,PED_RHABDOMYO,Pediatric Rhabdomyosarcoma (Arrest + B7-H3/GPNMB),Pediatric,RD,ACH-000169,False,Voriconazole; Brimonidine Tartrate; Furosemide; Sitaxentan Sodium; Brimonidine
+19,PED_ATRT,"Pediatric ATRT (SMARCB1-Deficient Brain, BBB-Penetrant)",Pediatric,BT-12,ACH-000160,True,Fluconazole; Megestrol Acetate; Brimonidine; Ticlopidine; Chlorpheniramine
+20,PED_ATRT,"Pediatric ATRT (SMARCB1-Deficient Brain, BBB-Penetrant)",Pediatric,BT-16,ACH-001020,True,Clopidogrel; Perampanel; Atenolol; Propranolol; Dapiprazole
+21,PED_ATRT,"Pediatric ATRT (SMARCB1-Deficient Brain, BBB-Penetrant)",Pediatric,CHLA-06,ACH-001028,True,Nomegestrol; Voriconazole; Ethoxzolamide; Moclobemide; Brimonidine
+22,PED_AML,High-Risk Pediatric AML (KMT2A Differentiation + Unmask),Pediatric,MV4-11,ACH-000045,False,Labetalol; Ribavirin; Benzquinamide Hydrochloride; Furosemide; Terfenadine
+23,PED_AML,High-Risk Pediatric AML (KMT2A Differentiation + Unmask),Pediatric,THP-1,ACH-000146,False,Terfenadine; Ribavirin; Labetalol; Levobupivacaine Hydrochloride; Dorzolamide Hydrochloride
+24,PED_AML,High-Risk Pediatric AML (KMT2A Differentiation + Unmask),Pediatric,BDCM,ACH-000080,False,Furosemide; Garenoxacin; Labetalol; Levomefolic Acid; Zolpidem Tartrate
+25,ADULT_GBM,Adult Glioblastoma (BBB-Penetrant GPNMB/B7-H3/MHC-I),Adult,U-87 MG,ACH-000075,True,Brimonidine; Voriconazole; Ropivacaine; Methadone; Tolazamide
+26,ADULT_GBM,Adult Glioblastoma (BBB-Penetrant GPNMB/B7-H3/MHC-I),Adult,U-251 MG,ACH-000232,True,Brimonidine; Voriconazole; Moclobemide; Esmolol Hydrochloride; Naftifine
+27,ADULT_GBM,Adult Glioblastoma (BBB-Penetrant GPNMB/B7-H3/MHC-I),Adult,T98G,ACH-000571,True,Eletriptan; Clometacin; Oxybenzone; Naftopidil; Hexetidine
+28,ADULT_PDAC,Pancreatic Ductal Adenocarcinoma (MYC + MHC-I/Trop-2),Adult,PANC-1,ACH-000164,False,Furosemide; Glipizide; Aprepitant; Cefotiam Hydrochloride; Praziquantel
+29,ADULT_PDAC,Pancreatic Ductal Adenocarcinoma (MYC + MHC-I/Trop-2),Adult,MIA PaCa-2,ACH-000601,False,Furosemide; Chlorothiazide Sodium; Dichlorphenamide; Prazosin; Piretanide
+30,ADULT_PDAC,Pancreatic Ductal Adenocarcinoma (MYC + MHC-I/Trop-2),Adult,AsPC-1,ACH-000222,False,Esmolol Hydrochloride; Furosemide; Methyltestosterone; Glipizide; Prazosin
+31,ADULT_TNBC,Triple-Negative Breast Cancer (GPNMB/Trop-2/B7-H3 + MYC),Adult,MDA-MB-231,ACH-000768,False,Labetalol; Chlorothiazide Sodium; Furosemide; Meglumine; Nefazodone
+32,ADULT_TNBC,Triple-Negative Breast Cancer (GPNMB/Trop-2/B7-H3 + MYC),Adult,BT-549,ACH-000288,False,Furosemide; Tedizolid; Oxtriphylline; Brimonidine; Calcium Gluceptate
+33,ADULT_TNBC,Triple-Negative Breast Cancer (GPNMB/Trop-2/B7-H3 + MYC),Adult,Hs 578T,ACH-000148,False,Clopidogrel; Piretanide; Hydroflumethiazide; Sodium Phenylbutyrate; Furosemide
+34,ADULT_SCLC,Small-Cell Lung Cancer (MHC-I/DLL3 Unmask + MYC/MYCN),Adult,NCI-H82,ACH-000355,False,Medrogestone; Furosemide; Bendroflumethiazide; Brimonidine; Brimonidine Tartrate
+35,ADULT_SCLC,Small-Cell Lung Cancer (MHC-I/DLL3 Unmask + MYC/MYCN),Adult,NCI-H69,ACH-000358,False,Furosemide; Bendroflumethiazide; Quinapril; Piretanide; Cilazapril
+36,ADULT_SCLC,Small-Cell Lung Cancer (MHC-I/DLL3 Unmask + MYC/MYCN),Adult,NCI-H524,ACH-000816,False,Medrogestone; Furosemide; Brimonidine Tartrate; Brimonidine; Mafenide Acetate

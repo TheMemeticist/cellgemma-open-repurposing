@@ -12,7 +12,7 @@ To keep existing repurposable medicines cleanly separated from hypothetical new 
 
 | List | What It Contains | Real / Approved Drug? | Machine-Readable Files |
 | :--- | :--- | :---: | :--- |
-| **LIST 1: Existing Off-Patent Generic Drugs** | Strictly off-patent / generic approved & historical small molecules screened directly against cancer cell baselines | **Yes** *(already manufactured; ready for direct in vitro repurposing tests)* | [`data/top_generic_candidates.csv`](data/top_generic_candidates.csv) *(A549)*<br>[`data/generics_12cancer_depmap.csv`](data/generics_12cancer_depmap.csv) *(12 Cancers)* |
+| **LIST 1: Existing Off-Patent Generic Drugs** | Strictly off-patent / generic approved & historical small molecules screened directly against cancer cell baselines | **Yes** *(already manufactured; ready for direct in vitro repurposing tests)* | [`data/screened_offpatent_library.csv`](data/screened_offpatent_library.csv) *(Full 2,440 Catalog)*<br>[`data/generics_12cancer_depmap.csv`](data/generics_12cancer_depmap.csv) *(12 Cancers)*<br>[`data/top_generic_candidates.csv`](data/top_generic_candidates.csv) *(A549)* |
 | **LIST 2: Theoretical Evolved Molecular Redesigns** | **SEPARATE LIST** — brand-new hypothetical molecules evolved *in silico* by breeding & modifying off-patent generic scaffolds | **NO** *(untested computational blueprints; require synthesis & full preclinical testing)* | [`data/evolved_redesigns_12cancer_36cell.csv`](data/evolved_redesigns_12cancer_36cell.csv) *(12 Cancers)*<br>[`data/evolved_redesigns_a549.csv`](data/evolved_redesigns_a549.csv) *(A549)* |
 
 **Strict IP-Safe Policy:** All generic lists include **only off-patent / generic and historical off-patent compounds** (explicitly excluding patented clinical drugs). All evolved redesigns in List 2 are derived from off-patent generic seed pools and released freely under **CC BY 4.0**.
@@ -43,6 +43,8 @@ Full 60-hit table (Top 5 clean off-patent organic generics per cancer): [`data/g
 | **Small-Cell Lung Cancer (SCLC)** (`NCI-H82, NCI-H69, NCI-H524`) | Adult | No | **Furosemide** (`+12.48`, `3/3`, `mono ✓`) | **Medrogestone** (`+11.95`, `3/3`, `mono ✓`) | **Bendroflumethiazide** (`+10.30`, `3/3`, `mono ✓`) |
 
 > **Built-in Biological Sanity Checks:** Unprompted by oncology labels, the screen recovered **Lenalidomide** (`#4` in Pediatric AML at `+13.87`, `3/3`, `mono ✓`), **Propranolol** (`#2` in Adult TNBC, currently in active TNBC clinical trials), **Carbamazepine** (`#2` in Adult GBM, already given to GBM patients for seizures), and **Isotretinoin** (`#1` in Stage-1 `IMR-32` Pediatric Neuroblastoma, the real FDA standard-of-care differentiation agent).
+>
+> **Full Screened Catalog & Loop-Diuretic Cross-Check (`Furosemide` vs. `Bumetanide`):** For complete cross-validation, all **2,440 clean off-patent organic compounds** screened—with canonical SMILES, RDKit properties, and complete Stage-1 mean scores across all 16 oncology programs (4 A549 + 12 cancers)—are published in [`data/screened_offpatent_library.csv`](data/screened_offpatent_library.csv). Notably, all 5 off-patent loop diuretics (`Furosemide`, `Bumetanide`, `Torsemide`, `Piretanide`, `Ethacrynic Acid`) were screened: **Bumetanide** does *not* match Furosemide in PDAC (`19%`), AML (`1%`), GBM (`13%`), or SCLC (`54%`), whereas structural cousin **Piretanide** scores `91–100%` in 10/12 cancers—ruling out a simple NKCC1/2 diuretic effect and highlighting why Furosemide's pan-cancer dominance should be wet-lab cross-checked directly against Bumetanide and Piretanide (full breakdown in [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md#5-class-cross-validation--pan-cancer-caution-furosemide-vs-bumetanide-loop-diuretics)).
 
 ---
 
@@ -116,16 +118,20 @@ Full table: [`data/evolved_redesigns_a549.csv`](data/evolved_redesigns_a549.csv)
 
 ## Repository Contents
 
-### List 1 — Existing Off-Patent Generic Drugs
-- [`data/generics_12cancer_depmap.csv`](data/generics_12cancer_depmap.csv) & [`.json`](data/generics_12cancer_depmap.json) — 60 clean off-patent generic hits across 12 pediatric & adult cancers (36 DepMap cell lines).
+### List 1 — Existing Off-Patent Generic Drugs, Full Screened Catalog & Reproducibility
+- [`data/screened_offpatent_library.csv`](data/screened_offpatent_library.csv) — **Complete 2,440-compound clean off-patent organic screened catalog** (WHO INN names, RDKit canonical SMILES, MW/TPSA/HBD/cLogP, BBB flag, plus full Stage-1 mean scores across **all 16 oncology programs**: 4 A549 + 12 cancers for independent cross-validation).
+- [`data/disease_signatures_reference.csv`](data/disease_signatures_reference.csv) — **Exact gene signatures & penalty weights** (`up_genes`, `dn_genes`, `escape_genes`, `stress_genes`) for all **16 oncology programs** so every score can be independently reproduced.
+- [`scripts/verify_single_drug.py`](scripts/verify_single_drug.py) — Standalone **unmodified stock Hugging Face** verification script to independently score any single drug + cell baseline from `google/cellgemma-e4b`.
+- [`data/generics_12cancer_depmap.csv`](data/generics_12cancer_depmap.csv) & [`.json`](data/generics_12cancer_depmap.json) — 60 clean off-patent generic hits across 12 pediatric & adult cancers, with exact DepMap cell line names & IDs (`ACH-...`).
+- [`data/cell_lines_36_reference.csv`](data/cell_lines_36_reference.csv) — Per-cell-line lookup table mapping all **36 real Broad DepMap 24Q4 cell lines** to their cancer type and top off-patent generic hits in each individual cell line.
 - [`data/top_generic_candidates.csv`](data/top_generic_candidates.csv) & [`.json`](data/top_generic_candidates.json) — 15 literature-audited off-patent generic hits in A549 lung adenocarcinoma.
 
 ### List 2 — Theoretical Evolved Molecular Redesigns *(Separate — Not Approved Drugs)*
 - [`data/evolved_redesigns_12cancer_36cell.csv`](data/evolved_redesigns_12cancer_36cell.csv) & [`.json`](data/evolved_redesigns_12cancer_36cell.json) — 21 off-patent-seeded per-cell evolved blueprints across pediatric & adult cancers.
 - [`data/evolved_redesigns_a549.csv`](data/evolved_redesigns_a549.csv) & [`.json`](data/evolved_redesigns_a549.json) — 3 clean A549 immunotherapy & antigen-sensitization redesigns.
-- [`figures/evolved_top6_before_after.png`](figures/evolved_top6_before_after.png) & [`figures/evolved_36cell_gains.png`](figures/evolved_36cell_gains.png) — 2D molecular comparisons & 36-cell verified gain summary.
+- [`figures/evolved_top6_before_after.png`](figures/evolved_top6_before_after.png) & [`figures/evolved_36cell_gains.png`](figures/evolved_36cell_gains.png) — 12-Cancer 2D molecular comparisons & 36-cell verified gain summary.
 
 ### Documentation & License
-- [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) — Screening protocol, BBB filters, evolutionary breeding rules, and verification guards.
+- [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) — Screening protocol, BBB filters, evolutionary breeding rules, verification guards, and the `Furosemide` vs. `Bumetanide` loop-diuretic cross-check.
 - [`docs/NOVELTY_AUDIT.md`](docs/NOVELTY_AUDIT.md) — Detailed literature prior-art audit for the A549 generic cohort.
 - [`LICENSE`](LICENSE) — Creative Commons Attribution 4.0 International (**CC BY 4.0** — free for any use with attribution).

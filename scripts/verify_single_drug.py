@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Minimal, 100% stock Hugging Face single-drug verification script for google/cellgemma-e4b.
+
+Reproduces any single drug's perturbation score from this repository using ONLY unmodified
+`transformers.AutoModelForCausalLM` and official CellGemma prompt formatting—with zero
+custom kernels or inference modifications.
+
+Example usage:
+  python scripts/verify_single_drug.py \
+    --model google/cellgemma-e4b \
+    --program GPNMB_CART \
+    --drug "Mephenesin" \
+    --smiles "Cc1ccccc1OCC(O)CO" \
+    --conc 0.5
+
+  # Compare Furosemide vs Bumetanide on a DepMap cell line (requires Broad DepMap 24Q4 CSV):
+  python scripts/verify_single_drug.py \
+    --model google/cellgemma-e4b \
+    --depmap-csv OmicsExpressionProteinCodingGenesTPMLogp1.csv \
+    --depmap-id ACH-000601 \
+    --program ADULT_PDAC \
+    --drug "Furosemide" \
+    --smiles "NS(=O)(=O)c1cc(C(=O)O)c(NCc2ccco2)cc1Cl"
+"""
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+PREAMBLE = (
+    "Examine how the single-cell sample, captured in 'Source:', responds "
+    "transcriptionally to the perturbation under the stated experimental "
+    "conditions. You are given the dataset-wide average prediction in 'Mean "
+    "Global prediction:' and you need to predict the residual from that mean "
+    "to the true final expression."
+)
+DMSO_SMILES = "CS(=O)C"
+
+
+def load_signature(sig_csv: Path, program_id: str) -> dict:
+    with sig_csv.open("r", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["program_id"] == program_id:
+                return row
+    raise KeyError(f"Program '{program_id}' not found in {sig_csv}")
+
+
+def top_k_list(vec: np.ndarray, genes: list, k: int = 1000) -> str:
+    order = np.argsort(vec)[::-1]
+    return " ".join([genes[i] for i in order if vec[i] > 0][:k])
+
+
+def build_canonical_prompt(drug_name: str, smiles: str, conc_um: float, src_str: str, mg_str: str) -> str:
+    pert = f"Drug name: {drug_name}\nDrug SMILES: {smiles}\nConcentration: {conc_um} uM"
+    body = f"{PREAMBLE}\n\n{pert}\n\nSource: {src_str}\n\nMean Global prediction: {mg_str}\nTarget: "
+    return f"<bos><|turn>user\n{body}<turn|>\n<|turn>model\n"
+
+
+def load_baseline_strings(model_path: Path, depmap_csv: str, depmap_id: str, tahoe_cell_idx: int):
+    ctrl_all = json.loads((model_path / "controls_sample.json").read_text(encoding="utf-8"))["tahoe"]
+    genes = [g.upper() for g in ctrl_all["genes"]]
+    g2i = {g: i for i, g in enumerate(genes)}
+    mean_d = {
+        k.upper(): float(v)
+        for k, v in json.loads((model_path / "decoders/tahoe/mean_delta_global.json").read_text(encoding="utf-8")).items()
+    }
+    mean_vec = np.array([mean_d[g] for g in genes], dtype=np.float32)
+
+    if depmap_csv and depmap_id:
+        vec = np.zeros(len(genes), dtype=np.float32)
+        found = False
+        with open(depmap_csv, "r", encoding="utf-8") as f:
+            header = next(csv.reader([f.readline()]))
+            col_map = [(ci, g2i[c.split(" ")[0].strip().upper()]) for ci, c in enumerate(header[1:], 1) if c.split(" ")[0].strip().upper() in g2i]
+            for line in f:
+                mid = line.split(",", 1)[0].strip().strip('"')
+                if mid == depmap_id:
+                    parts = line.rstrip("\n").split(",")
+                    for ci, gi in col_map:
+                        if parts[ci]:
+                            vec[gi] = float(parts[ci])
+                    found = True
+                    break
+        if not found:
+            raise KeyError(f"DepMap ID '{depmap_id}' not found in {depmap_csv}")
+    else:
+        vec = np.array(ctrl_all["cells"][tahoe_cell_idx]["expression"], dtype=np.float32)
+
+    baseline = np.maximum(0.0, vec + mean_vec)
+    return genes, g2i, top_k_list(vec, genes, 1000), top_k_list(baseline, genes, 1000)
+
+
+@torch.inference_mode()
+def score_one_stock_hf(model, tokenizer, tok_ids, plus_id, minus_id, prompt: str):
+    ids = tokenizer.encode(prompt, add_special_tokens=False)
+    dev = next(model.parameters()).device
+    t_u = torch.tensor([ids + [plus_id]], dtype=torch.long, device=dev)
+    t_d = torch.tensor([ids + [minus_id]], dtype=torch.long, device=dev)
+    lu = torch.log_softmax(model(input_ids=t_u, use_cache=False).logits[0, -1, :].float(), dim=-1)[tok_ids].cpu().numpy()
+    ld = torch.log_softmax(model(input_ids=t_d, use_cache=False).logits[0, -1, :].float(), dim=-1)[tok_ids].cpu().numpy()
+    return lu, ld
+
+
+def main():
+    p = argparse.ArgumentParser(description="Verify any single drug score using unmodified stock google/cellgemma-e4b.")
+    p.add_argument("--model", required=True, help="Local path to downloaded google/cellgemma-e4b weights directory")
+    p.add_argument("--program", required=True, help="Program ID from data/disease_signatures_reference.csv")
+    p.add_argument("--drug", required=True, help="Drug name (or 'Compound_X' for blind chemical check)")
+    p.add_argument("--smiles", required=True, help="RDKit canonical aromatic SMILES string")
+    p.add_argument("--conc", type=float, default=0.5, help="Concentration in uM (default: 0.5)")
+    p.add_argument("--depmap-csv", default="", help="Optional path to Broad DepMap OmicsExpressionProteinCodingGenesTPMLogp1.csv")
+    p.add_argument("--depmap-id", default="", help="DepMap Model ID (e.g. ACH-000601 for PANC-1)")
+    p.add_argument("--tahoe-cell-idx", type=int, default=0, help="Fallback Tahoe A549 cell index if no DepMap CSV provided")
+    args = p.parse_args()
+
+    repo_root = Path(__file__).resolve().parent.parent
+    sig = load_signature(repo_root / "data/disease_signatures_reference.csv", args.program)
+    model_path = Path(args.model)
+
+    genes, g2i, src_str, mg_str = load_baseline_strings(model_path, args.depmap_csv, args.depmap_id, args.tahoe_cell_idx)
+    tokenizer = AutoTokenizer.from_pretrained(str(model_path))
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    dtype = torch.bfloat16 if device == "cuda" else torch.float32
+    model = AutoModelForCausalLM.from_pretrained(str(model_path), dtype=dtype).to(device).eval()
+
+    tok_ids = torch.tensor([tokenizer.encode(g, add_special_tokens=False)[0] for g in genes], dtype=torch.long, device=device)
+    plus_id = tokenizer.encode("+", add_special_tokens=False)[0]
+    minus_id = tokenizer.encode("-", add_special_tokens=False)[0]
+
+    du, dd = score_one_stock_hf(model, tokenizer, tok_ids, plus_id, minus_id, build_canonical_prompt("DMSO", DMSO_SMILES, 0.0, src_str, mg_str))
+    lu, ld = score_one_stock_hf(model, tokenizer, tok_ids, plus_id, minus_id, build_canonical_prompt(args.drug, args.smiles, args.conc, src_str, mg_str))
+
+    u_sh = (lu - du) - float(np.mean(lu - du))
+    d_sh = (ld - dd) - float(np.mean(ld - dd))
+
+    def mean_set(arr, gene_str):
+        idxs = [g2i[g] for g in gene_str.split() if g in g2i]
+        return float(arr[idxs].mean()) if idxs else 0.0
+
+    up_eff = mean_set(u_sh, sig["up_genes"])
+    dn_eff = mean_set(d_sh, sig["dn_genes"])
+    eff = up_eff + dn_eff
+    stress = mean_set(u_sh, sig["stress_genes"])
+    esc = mean_set(u_sh, sig["escape_genes"])
+    cyto = mean_set(u_sh, sig["cytotoxicity_genes"])
+    net = (
+        eff
+        - float(sig["stress_weight"]) * max(0.0, stress)
+        - float(sig["escape_weight"]) * max(0.0, esc)
+        - float(sig["cytotoxicity_weight"]) * max(0.0, cyto)
+    )
+
+    print(f"Program        : {sig['program_id']} ({sig['title']})")
+    print(f"Cell Baseline  : {args.depmap_id or f'Tahoe_A549_cell_{args.tahoe_cell_idx}'}")
+    print(f"Drug / SMILES  : {args.drug} @ {args.conc} uM | {args.smiles}")
+    print(f"Target Effect  : {eff:+.3f}  (up={up_eff:+.3f}, dn={dn_eff:+.3f})")
+    print(f"UPR Stress     : {stress:+.3f}  (weight={sig['stress_weight']})")
+    if sig["escape_genes"]:
+        print(f"Escape Penalty : {esc:+.3f}  (weight={sig['escape_weight']})")
+    if sig["cytotoxicity_genes"]:
+        print(f"Cytotoxicity   : {cyto:+.3f}  (weight={sig['cytotoxicity_weight']})")
+    print(f"NET SCORE      : {net:+.3f}")
+
+
+if __name__ == "__main__":
+    main()
