@@ -1,0 +1,439 @@
+role,model_id,cell_line,primary_disease,subtype_name,lineage,age_category
+Healthy Safety Control (HPA),HEALTHY_HEART_CARDIOMYOCYTES,cardiomyocytes,Healthy Primary Human Organ,Healthy Primary Heart (Cardiomyocytes),Healthy Safety,Adult Primary
+Healthy Safety Control (HPA),HEALTHY_LIVER_HEPATOCYTES,hepatocytes,Healthy Primary Human Organ,Healthy Primary Liver (Hepatocytes),Healthy Safety,Adult Primary
+Healthy Safety Control (HPA),HEALTHY_KIDNEY_TUBULE,proximal tubule cells,Healthy Primary Human Organ,Healthy Primary Kidney (Proximal Tubule),Healthy Safety,Adult Primary
+Cancer Baseline (DepMap 24Q4),ACH-001959,CC-LP-1,Intraductal Papillary Neoplasm of the Bile Duct,Intrahepatic Cholangiocarcinoma,Biliary Tract,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001855,OZ,Intraductal Papillary Neoplasm of the Bile Duct,Intrahepatic Cholangiocarcinoma,Biliary Tract,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001960,CC-SW-1,Intraductal Papillary Neoplasm of the Bile Duct,Intrahepatic Cholangiocarcinoma,Biliary Tract,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001306,8305C,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,Thyroid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001350,HTC-C3,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,Thyroid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-003470,CCLF_THYR_0005_T,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,Thyroid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000086,ACC-MESO-1,Pleural Mesothelioma,"Pleural Mesothelioma, Epithelioid Type",Pleura,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002033,HMMME,Pleural Mesothelioma,"Pleural Mesothelioma, Epithelioid Type",Pleura,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000648,NCI-H28,Pleural Mesothelioma,"Pleural Mesothelioma, Epithelioid Type",Pleura,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000520,59M,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,Ovary/Fallopian Tube,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000443,OVKATE,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,Ovary/Fallopian Tube,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000409,OVSAHO,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,Ovary/Fallopian Tube,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000906,ES-2,Ovarian Epithelial Tumor,Clear Cell Ovarian Cancer,Ovary/Fallopian Tube,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000646,OVMANA,Ovarian Epithelial Tumor,Clear Cell Ovarian Cancer,Ovary/Fallopian Tube,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001719,OCI-C4P,Ovarian Epithelial Tumor,Clear Cell Ovarian Cancer,Ovary/Fallopian Tube,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001441,92-1,Ocular Melanoma,Uveal Melanoma,Eye,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002016,Mel290,Ocular Melanoma,Uveal Melanoma,Eye,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002924,UPMM2,Ocular Melanoma,Uveal Melanoma,Eye,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000625,Hep 3B2.1-7,Hepatocellular Carcinoma,Hepatocellular Carcinoma,Liver,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-002523,SNU-739,Hepatocellular Carcinoma,Hepatocellular Carcinoma,Liver,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000577,JHH-2,Hepatocellular Carcinoma,Hepatocellular Carcinoma,Liver,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000838,AMO-1,Mature B-Cell Neoplasms,Plasma Cell Myeloma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000204,LP-1,Mature B-Cell Neoplasms,Plasma Cell Myeloma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000817,RPMI 8226,Mature B-Cell Neoplasms,Plasma Cell Myeloma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001423,CCLF_PEDS_0002_T,Wilms' Tumor,Wilms' Tumor,Kidney,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-003451,CCLF_PEDS_0048_T,Wilms' Tumor,Wilms' Tumor,Kidney,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-002438,CCLF_PEDS_0026_T,Wilms' Tumor,Wilms' Tumor,Kidney,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001270,1273/99,Synovial Sarcoma,Synovial Sarcoma,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001280,SCS-214,Synovial Sarcoma,Synovial Sarcoma,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001322,CME-1,Synovial Sarcoma,Synovial Sarcoma,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-002795,NCC-CDS1-X1-C1,CIC-DUX4 Sarcoma,CIC-DUX4 Sarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002796,NCC-CDS1-X3-C1,CIC-DUX4 Sarcoma,CIC-DUX4 Sarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000772,TE 441.T,CIC-DUX4 Sarcoma,CIC-DUX4 Sarcoma,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000948,23132/87,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000847,HGC-27,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,Esophagus/Stomach,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000110,NCC-StC-K140,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000411,769-P,Renal Cell Carcinoma,Renal Clear Cell Carcinoma,Kidney,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001687,UM-RC-3,Renal Cell Carcinoma,Renal Clear Cell Carcinoma,Kidney,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000907,SNU-349,Renal Cell Carcinoma,Renal Clear Cell Carcinoma,Kidney,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001454,C10,Colorectal Adenocarcinoma,Colon Adenocarcinoma,Bowel,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000202,COLO-320,Colorectal Adenocarcinoma,Colon Adenocarcinoma,Bowel,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000710,NCI-H854,Colorectal Adenocarcinoma,Colon Adenocarcinoma,Bowel,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000660,SU-DHL-5,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000697,A3/KAW,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001148,OCILY-132,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000511,Calu-1,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000737,NCI-H1385,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001489,COR-L32,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,Lung,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000717,COLO-680N,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000679,OE-19,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000544,OE21,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000622,KNS-42,Diffuse Glioma,Glioblastoma,CNS/Brain,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000887,SF-172,Diffuse Glioma,Glioblastoma,CNS/Brain,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002681,538-MG-BA,Diffuse Glioma,Glioblastoma,CNS/Brain,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001999,950-5-BIK,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,Pancreas,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000601,MIA PaCa-2,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,Pancreas,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001377,PACADD-137,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,Pancreas,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000803,COLO 668,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001046,COR-L26,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,Lung,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-003119,NCI-H1450,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002431,CCLF_PEDS_0014_T1,Neuroblastoma,Neuroblastoma,Peripheral Nervous System,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001338,CHP-134,Neuroblastoma,Neuroblastoma,Peripheral Nervous System,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001481,CHLA-90,Neuroblastoma,Neuroblastoma,Peripheral Nervous System,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001001,143B,Osteosarcoma,Osteosarcoma,Bone,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-002778,NCC-OS1-X2-C1,Osteosarcoma,Osteosarcoma,Bone,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-002471,OS052,Osteosarcoma,Osteosarcoma,Bone,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000052,A-673,Ewing Sarcoma,Ewing Sarcoma,Bone,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001193,SK-PN-DW,Ewing Sarcoma,Ewing Sarcoma,Bone,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001427,CCLF_PEDS_0007_T,Ewing Sarcoma,Ewing Sarcoma,Bone,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-002936,CCLF_PEDS_0043_T,Rhabdomyosarcoma,Alveolar Rhabdomyosarcoma,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001050,CW9019,Rhabdomyosarcoma,Alveolar Rhabdomyosarcoma,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000100,RH-41,Rhabdomyosarcoma,Alveolar Rhabdomyosarcoma,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-003473,CCLF_PEDS_0013_T,Rhabdomyosarcoma,Embryonal Rhabdomyosarcoma,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000607,KYM-1,Rhabdomyosarcoma,Embryonal Rhabdomyosarcoma,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001751,Rh36,Rhabdomyosarcoma,Embryonal Rhabdomyosarcoma,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000055,D283 Med,Embryonal Tumor,Medulloblastoma,CNS/Brain,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001232,UW228,Embryonal Tumor,Medulloblastoma,CNS/Brain,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001053,D425,Embryonal Tumor,Medulloblastoma,CNS/Brain,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000160,BT-12,Embryonal Tumor,Atypical Teratoid/Rhabdoid Tumor,CNS/Brain,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001289,COG-AR-359,Embryonal Tumor,Atypical Teratoid/Rhabdoid Tumor,CNS/Brain,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001028,CHLA-06,Embryonal Tumor,Atypical Teratoid/Rhabdoid Tumor,CNS/Brain,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001059,DL,Rhabdoid Cancer,Extrarenal Rhabdoid Cancer,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001128,MON,Rhabdoid Cancer,Extrarenal Rhabdoid Cancer,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000172,TM-87,Rhabdoid Cancer,Extrarenal Rhabdoid Cancer,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000739,Hep G2,Hepatoblastoma,Hepatoblastoma,Liver,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000671,HuH-6,Hepatoblastoma,Hepatoblastoma,Liver,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001421,WERI-Rb-1,Retinoblastoma,Retinoblastoma,Eye,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001295,Y-79,Retinoblastoma,Retinoblastoma,Eye,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001598,NCI-H295R,Adrenocortical Carcinoma,Adrenocortical Carcinoma,Adrenal Gland,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001401,SW-13,Adrenocortical Carcinoma,Adrenocortical Carcinoma,Adrenal Gland,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000151,JM1,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001669,TANOUE,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-002059,P30/OHK,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000981,DND-41,T-Lymphoblastic Leukemia/Lymphoma,T-Lymphoblastic Leukemia/Lymphoma,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000918,MOLT-16,T-Lymphoblastic Leukemia/Lymphoma,T-Lymphoblastic Leukemia/Lymphoma,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000995,JURKAT,T-Lymphoblastic Leukemia/Lymphoma,T-Lymphoblastic Leukemia/Lymphoma,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001447,BJAB,Mature B-Cell Neoplasms,Burkitt Lymphoma,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001064,EB-2,Mature B-Cell Neoplasms,Burkitt Lymphoma,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-002055,TL-1,Mature B-Cell Neoplasms,Burkitt Lymphoma,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000073,GRANTA-519,Mature B-Cell Neoplasms,Mantle Cell Lymphoma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-003107,JMP-1,Mature B-Cell Neoplasms,Mantle Cell Lymphoma,Lymphoid,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-002500,Z-138,Mature B-Cell Neoplasms,Mantle Cell Lymphoma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001484,CI,Mature B-Cell Neoplasms,Chronic Lymphocytic Leukemia/Small Lymphocytic Lymphoma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001634,PGA-1,Mature B-Cell Neoplasms,Chronic Lymphocytic Leukemia/Small Lymphocytic Lymphoma,Lymphoid,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001707,WA-OSEL,Mature B-Cell Neoplasms,Chronic Lymphocytic Leukemia/Small Lymphocytic Lymphoma,Lymphoid,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000557,AML-193,Acute Myeloid Leukemia,Acute Myeloid Leukemia,Myeloid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000263,KASUMI-1,Acute Myeloid Leukemia,Acute Myeloid Leukemia,Myeloid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000146,THP-1,Acute Myeloid Leukemia,Acute Myeloid Leukemia,Myeloid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000011,253J,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,Bladder/Urinary Tract,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001415,UM-UC7,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,Bladder/Urinary Tract,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001410,UM-UC-4,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,Bladder/Urinary Tract,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000956,22Rv1,Prostate Adenocarcinoma,Prostate Adenocarcinoma,Prostate,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000979,DU 145,Prostate Adenocarcinoma,Prostate Adenocarcinoma,Prostate,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000090,PC-3,Prostate Adenocarcinoma,Prostate Adenocarcinoma,Prostate,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000940,AN3 CA,Endometrial Carcinoma,Endometrial Carcinoma,Uterus,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002027,HOUA-I,Endometrial Carcinoma,Endometrial Carcinoma,Uterus,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000293,KLE,Endometrial Carcinoma,Endometrial Carcinoma,Uterus,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002401,21MT2,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001388,SUM-102PT,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000902,CAL-148,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000740,A-253,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001696,UPCI-SCC-111,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001691,UPCI-SCC-029A,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001339,Colo 794,Melanoma,Cutaneous Melanoma,Skin,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000987,MeWo,Melanoma,Cutaneous Melanoma,Skin,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000644,COLO 829,Melanoma,Cutaneous Melanoma,Skin,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002510,M040416,Melanoma,Acral Melanoma,Skin,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002508,WM3211,Melanoma,Acral Melanoma,Skin,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002509,WM4235,Melanoma,Acral Melanoma,Skin,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-002942,CCLF_RARE_0004_T,Leiomyosarcoma,Leiomyosarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000505,RKN,Leiomyosarcoma,Leiomyosarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-003184,NRH-LMS2,Leiomyosarcoma,Leiomyosarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001807,LPS067,Liposarcoma,Dedifferentiated Liposarcoma,Soft Tissue,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001802,LPS853,Liposarcoma,Dedifferentiated Liposarcoma,Soft Tissue,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001799,LPS141,Liposarcoma,Dedifferentiated Liposarcoma,Soft Tissue,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001150,OUMS-27,Chondrosarcoma,Chondrosarcoma,Bone,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000418,SW 1353,Chondrosarcoma,Chondrosarcoma,Bone,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002065,HS-PSS,Nerve Sheath Tumor,Malignant Peripheral Nerve Sheath Tumor,Peripheral Nervous System,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-002693,S462,Nerve Sheath Tumor,Malignant Peripheral Nerve Sheath Tumor,Peripheral Nervous System,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-002802,NCC-MPNST3-X2-C1,Nerve Sheath Tumor,Malignant Peripheral Nerve Sheath Tumor,Peripheral Nervous System,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001019,BroLi,Merkel Cell Carcinoma,Merkel Cell Carcinoma,Skin,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001552,MCC26,Merkel Cell Carcinoma,Merkel Cell Carcinoma,Skin,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001551,MCC14/2,Merkel Cell Carcinoma,Merkel Cell Carcinoma,Skin,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000530,DMS 114,SMARCA4-deficient undifferentiated tumor,SMARCA4-deficient undifferentiated tumor,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000752,NCI-H196,SMARCA4-deficient undifferentiated tumor,SMARCA4-deficient undifferentiated tumor,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000129,NCI-H1341,SMARCA4-deficient undifferentiated tumor,SMARCA4-deficient undifferentiated tumor,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001278,BIN-67,Ovarian Epithelial Tumor,Small Cell Carcinoma of the Ovary,Ovary/Fallopian Tube,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000123,COV434,Ovarian Epithelial Tumor,Small Cell Carcinoma of the Ovary,Ovary/Fallopian Tube,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001279,SCCOHT-1,Ovarian Epithelial Tumor,Small Cell Carcinoma of the Ovary,Ovary/Fallopian Tube,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001997,ECC2,Intraductal Papillary Neoplasm of the Bile Duct,Extrahepatic Cholangiocarcinoma,Biliary Tract,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001536,KKU-100,Intraductal Papillary Neoplasm of the Bile Duct,Extrahepatic Cholangiocarcinoma,Biliary Tract,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000268,SNU-245,Intraductal Papillary Neoplasm of the Bile Duct,Extrahepatic Cholangiocarcinoma,Biliary Tract,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001850,G415,Intracholecystic Papillary Neoplasm,"Gallbladder Adenocarcinoma, NOS",Biliary Tract,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000141,SNU-308,Intracholecystic Papillary Neoplasm,"Gallbladder Adenocarcinoma, NOS",Biliary Tract,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001961,GB2,Intracholecystic Papillary Neoplasm,"Gallbladder Adenocarcinoma, NOS",Biliary Tract,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002047,HIRS-BM,Endometrial Carcinoma,Uterine Carcinosarcoma/Uterine Malignant Mixed Mullerian Tumor,Uterus,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001495,EMTOKA,Endometrial Carcinoma,Uterine Carcinosarcoma/Uterine Malignant Mixed Mullerian Tumor,Uterus,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002046,HTMMT,Endometrial Carcinoma,Uterine Carcinosarcoma/Uterine Malignant Mixed Mullerian Tumor,Uterus,Adult
+Cancer Baseline (DepMap 24Q4),ACH-003472,CCLF_THYR_0009_T,Medullary Thyroid Cancer,Medullary Thyroid Cancer,Thyroid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001321,TT,Medullary Thyroid Cancer,Medullary Thyroid Cancer,Thyroid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000233,DEL,Mature T and NK Neoplasms,Anaplastic Large-Cell Lymphoma ALK Positive,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000664,SU-DHL-1,Mature T and NK Neoplasms,Anaplastic Large-Cell Lymphoma ALK Positive,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000773,Ki-JK,Mature T and NK Neoplasms,Anaplastic Large-Cell Lymphoma ALK Positive,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000105,ALL-SIL,Mature T and NK Neoplasms,Adult T-Cell Leukemia/Lymphoma,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001097,KARPAS-384,Mature T and NK Neoplasms,Adult T-Cell Leukemia/Lymphoma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000122,SUP-T11,Mature T and NK Neoplasms,Adult T-Cell Leukemia/Lymphoma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002214,BC-1,Mature B-Cell Neoplasms,Primary Effusion Lymphoma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000923,BCP-1,Mature B-Cell Neoplasms,Primary Effusion Lymphoma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002215,BC-3,Mature B-Cell Neoplasms,Primary Effusion Lymphoma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001016,Becker,Diffuse Glioma,Astrocytoma,CNS/Brain,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000128,LN-319,Diffuse Glioma,Astrocytoma,CNS/Brain,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000655,SF268,Diffuse Glioma,Astrocytoma,CNS/Brain,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000067,Hs 683,Diffuse Glioma,Oligodendroglioma,CNS/Brain,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000126,KG-1-C,Diffuse Glioma,Oligodendroglioma,CNS/Brain,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000807,SNU-738,Diffuse Glioma,Oligodendroglioma,CNS/Brain,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000025,CH-157MN,Meningothelial Tumor,Meningioma,CNS/Brain,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001067,F5,Meningothelial Tumor,Meningioma,CNS/Brain,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-002070,HKBMM,Meningothelial Tumor,Meningioma,CNS/Brain,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000008,A101D,Melanoma,Melanoma,Skin,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000458,CJM,Melanoma,Melanoma,Skin,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-002405,CCLF_MELM_0003_T,Melanoma,Melanoma,Skin,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000757,A427,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002522,SNU-2292,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000327,NCI-H1395,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000248,AU565,Invasive Breast Carcinoma,Invasive Breast Carcinoma,Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000258,Du4475,Invasive Breast Carcinoma,Invasive Breast Carcinoma,Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001391,SUM-159PT,Invasive Breast Carcinoma,Invasive Breast Carcinoma,Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000295,EM-2,Myeloproliferative Neoplasms,"Chronic Myeloid Leukemia, BCR-ABL1+",Myeloid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-002676,TK-6,Myeloproliferative Neoplasms,"Chronic Myeloid Leukemia, BCR-ABL1+",Myeloid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002475,HAP1,Myeloproliferative Neoplasms,"Chronic Myeloid Leukemia, BCR-ABL1+",Myeloid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001340,COV413A,Ovarian Epithelial Tumor,Serous Ovarian Cancer,Ovary/Fallopian Tube,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001370,OCI-P5x,Ovarian Epithelial Tumor,Serous Ovarian Cancer,Ovary/Fallopian Tube,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000291,OV-90,Ovarian Epithelial Tumor,Serous Ovarian Cancer,Ovary/Fallopian Tube,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000375,G-402,Renal Cell Carcinoma,Renal Cell Carcinoma,Kidney,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001688,UM-RC-7,Renal Cell Carcinoma,Renal Cell Carcinoma,Kidney,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-002533,SNU-482,Renal Cell Carcinoma,Renal Cell Carcinoma,Kidney,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000662,COR-L23,Non-Small Cell Lung Cancer,Large Cell Lung Carcinoma,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000904,NCI-H2106,Non-Small Cell Lung Cancer,Large Cell Lung Carcinoma,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000853,NCI-H661,Non-Small Cell Lung Cancer,Large Cell Lung Carcinoma,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001451,BOKU,Cervical Squamous Cell Carcinoma,Cervical Squamous Cell Carcinoma,Cervix,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001333,C-33 A,Cervical Squamous Cell Carcinoma,Cervical Squamous Cell Carcinoma,Cervix,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000490,SF767,Cervical Squamous Cell Carcinoma,Cervical Squamous Cell Carcinoma,Cervix,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001459,C80,Colorectal Adenocarcinoma,Rectal Adenocarcinoma,Bowel,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000683,SNU-503,Colorectal Adenocarcinoma,Rectal Adenocarcinoma,Bowel,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002024,ECC4,Colorectal Adenocarcinoma,Rectal Adenocarcinoma,Bowel,Adult
+Cancer Baseline (DepMap 24Q4),ACH-003426,CCLF_NEURO_0046_T,Esophagogastric Adenocarcinoma,Esophageal Adenocarcinoma,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000383,OE33,Esophagogastric Adenocarcinoma,Esophageal Adenocarcinoma,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001368,OAC-M5.1,Esophagogastric Adenocarcinoma,Esophageal Adenocarcinoma,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000603,BEN,Non-Small Cell Lung Cancer,Non-Small Cell Lung Cancer,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002996,CI34601,Non-Small Cell Lung Cancer,Non-Small Cell Lung Cancer,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000867,ChaGo-K-1,Non-Small Cell Lung Cancer,Non-Small Cell Lung Cancer,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-003474,CCLF_HNSC_0001_T,Head and Neck Squamous Cell Carcinoma,Head and Neck Squamous Cell Carcinoma,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000163,SW579,Head and Neck Squamous Cell Carcinoma,Head and Neck Squamous Cell Carcinoma,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-003475,CCLF_HNSC_0003_T,Head and Neck Squamous Cell Carcinoma,Head and Neck Squamous Cell Carcinoma,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002921,BCK4,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma,Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000554,UACC-893,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma,Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001395,SUM-44PE,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma,Breast,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001435,1156QE/8,Non-Seminomatous Germ Cell Tumor,Embryonal Carcinoma,Testis,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001437,1618-K,Non-Seminomatous Germ Cell Tumor,Embryonal Carcinoma,Testis,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-002291,NTERA-2 cl.D1,Non-Seminomatous Germ Cell Tumor,Embryonal Carcinoma,Testis,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000239,HuG1-N,Esophagogastric Adenocarcinoma,Tubular Stomach Adenocarcinoma,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002544,SNU-1750,Esophagogastric Adenocarcinoma,Tubular Stomach Adenocarcinoma,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000758,MKN74,Esophagogastric Adenocarcinoma,Tubular Stomach Adenocarcinoma,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000267,HDLM-2,Hodgkin Lymphoma,Hodgkin Lymphoma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000069,Hs 611.T,Hodgkin Lymphoma,Hodgkin Lymphoma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000815,KM-H2,Hodgkin Lymphoma,Hodgkin Lymphoma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000201,A-204,Rhabdoid Cancer,Rhabdoid Cancer,Kidney,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001200,STM91-01,Rhabdoid Cancer,Rhabdoid Cancer,Kidney,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000096,G-401,Rhabdoid Cancer,Rhabdoid Cancer,Kidney,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001164,CCLF_PEDS_0003_T,Undifferentiated Pleomorphic Sarcoma/Malignant Fibrous Histiocytoma/High-Grade Spindle Cell Sarcoma,Undifferentiated Pleomorphic Sarcoma/Malignant Fibrous Histiocytoma/High-Grade Spindle Cell Sarcoma,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-002782,NCC-UPS1-C1,Undifferentiated Pleomorphic Sarcoma/Malignant Fibrous Histiocytoma/High-Grade Spindle Cell Sarcoma,Undifferentiated Pleomorphic Sarcoma/Malignant Fibrous Histiocytoma/High-Grade Spindle Cell Sarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000835,GCT,Undifferentiated Pleomorphic Sarcoma/Malignant Fibrous Histiocytoma/High-Grade Spindle Cell Sarcoma,Undifferentiated Pleomorphic Sarcoma/Malignant Fibrous Histiocytoma/High-Grade Spindle Cell Sarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000080,BDCM,Acute Myeloid Leukemia,Acute Monoblastic/Monocytic Leukemia,Myeloid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000168,NOMO-1,Acute Myeloid Leukemia,Acute Monoblastic/Monocytic Leukemia,Myeloid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001647,SHI-1,Acute Myeloid Leukemia,Acute Monoblastic/Monocytic Leukemia,Myeloid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000657,A2780,Ovarian Epithelial Tumor,Endometrioid Ovarian Cancer,Ovary/Fallopian Tube,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-002524,SNU-251,Ovarian Epithelial Tumor,Endometrioid Ovarian Cancer,Ovary/Fallopian Tube,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001991,NZOV9,Ovarian Epithelial Tumor,Endometrioid Ovarian Cancer,Ovary/Fallopian Tube,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000608,COV644,Ovarian Epithelial Tumor,Mucinous Ovarian Cancer,Ovary/Fallopian Tube,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000237,JHOM-1,Ovarian Epithelial Tumor,Mucinous Ovarian Cancer,Ovary/Fallopian Tube,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000701,RMUG-S,Ovarian Epithelial Tumor,Mucinous Ovarian Cancer,Ovary/Fallopian Tube,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001556,Mero-25,Pleural Mesothelioma,"Pleural Mesothelioma, Biphasic Type",Pleura,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000335,MSTO-211H,Pleural Mesothelioma,"Pleural Mesothelioma, Biphasic Type",Pleura,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001560,Mero-83,Pleural Mesothelioma,"Pleural Mesothelioma, Biphasic Type",Pleura,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000349,HCC1500,Breast Ductal Carcinoma In Situ,Breast Ductal Carcinoma In Situ,Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000624,HCC1806,Breast Ductal Carcinoma In Situ,Breast Ductal Carcinoma In Situ,Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000755,HCC2218,Breast Ductal Carcinoma In Situ,Breast Ductal Carcinoma In Situ,Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001442,A388,Cutaneous Squamous Cell Carcinoma,Cutaneous Squamous Cell Carcinoma,Skin,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001524,HSC-5,Cutaneous Squamous Cell Carcinoma,Cutaneous Squamous Cell Carcinoma,Skin,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001523,HSC-1,Cutaneous Squamous Cell Carcinoma,Cutaneous Squamous Cell Carcinoma,Skin,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000633,FU97,Esophagogastric Adenocarcinoma,Diffuse Type Stomach Adenocarcinoma,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000674,NUGC-4,Esophagogastric Adenocarcinoma,Diffuse Type Stomach Adenocarcinoma,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000344,SNU-668,Esophagogastric Adenocarcinoma,Diffuse Type Stomach Adenocarcinoma,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000682,SNU-1066,Head and Neck Squamous Cell Carcinoma,Larynx Squamous Cell Carcinoma,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000500,SNU-46,Head and Neck Squamous Cell Carcinoma,Larynx Squamous Cell Carcinoma,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000715,SNU-1214,Head and Neck Squamous Cell Carcinoma,Larynx Squamous Cell Carcinoma,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001498,Farage,Mature B-Cell Neoplasms,Germinal Center B-Cell Type,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001638,RC-K8,Mature B-Cell Neoplasms,Germinal Center B-Cell Type,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001539,KML-1,Mature B-Cell Neoplasms,Germinal Center B-Cell Type,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000868,HCC-1195,Non-Small Cell Lung Cancer,Lung Adenosquamous Carcinoma,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000628,NCI-H596,Non-Small Cell Lung Cancer,Lung Adenosquamous Carcinoma,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000731,HCC-2279,Non-Small Cell Lung Cancer,Lung Adenosquamous Carcinoma,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000903,FTC-133,Well-Differentiated Thyroid Cancer,Follicular Thyroid Cancer,Thyroid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001384,RO82-W-1,Well-Differentiated Thyroid Cancer,Follicular Thyroid Cancer,Thyroid,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000058,ML-1,Well-Differentiated Thyroid Cancer,Follicular Thyroid Cancer,Thyroid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000377,SNU-478,Ampullary Carcinoma,Ampullary Carcinoma,Ampulla of Vater,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001862,TGBC52TKB,Ampullary Carcinoma,Ampullary Carcinoma,Ampulla of Vater,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000182,SNU-869,Ampullary Carcinoma,Ampullary Carcinoma,Ampulla of Vater,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000070,697,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma with t(1;19)(q23;p13.3);TCF3-PBX1,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000032,MHH-CALL-3,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma with t(1;19)(q23;p13.3);TCF3-PBX1,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000922,RCH-ACV,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma with t(1;19)(q23;p13.3);TCF3-PBX1,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000059,SUP-B15,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma with t(9;22)(q34.1;q11.2);BCR-ABL1,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-003101,Z-119,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma with t(9;22)(q34.1;q11.2);BCR-ABL1,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001209,TOM-1,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma with t(9;22)(q34.1;q11.2);BCR-ABL1,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001106,KOPN-8,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma with t(v;11q23.3);KMT2A Rearranged,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001735,SEMK2,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma with t(v;11q23.3);KMT2A Rearranged,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000782,SEM,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma with t(v;11q23.3);KMT2A Rearranged,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-003464,CCLF_NPDX_0008_T,Liposarcoma,Liposarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001793,LPS27,Liposarcoma,Liposarcoma,Soft Tissue,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001791,LPS6,Liposarcoma,Liposarcoma,Soft Tissue,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-003273,CHRF-288-11,Acute Myeloid Leukemia,Acute Megakaryoblastic Leukemia,Myeloid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000602,M-07e,Acute Myeloid Leukemia,Acute Megakaryoblastic Leukemia,Myeloid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000195,Set-2,Acute Myeloid Leukemia,Acute Megakaryoblastic Leukemia,Myeloid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001513,HCA-1,Cervical Adenocarcinoma,Endocervical Adenocarcinoma,Cervix,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001516,HCSC-1,Cervical Adenocarcinoma,Endocervical Adenocarcinoma,Cervix,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001086,HeLa,Cervical Adenocarcinoma,Endocervical Adenocarcinoma,Cervix,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002659,JVE-127,Colorectal Adenocarcinoma,Mucinous Adenocarcinoma of the Colon and Rectum,Bowel,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002664,JVE-253,Colorectal Adenocarcinoma,Mucinous Adenocarcinoma of the Colon and Rectum,Bowel,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000989,SNU-175,Colorectal Adenocarcinoma,Mucinous Adenocarcinoma of the Colon and Rectum,Bowel,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001033,CHLA-57,Embryonal Tumor,Primitive Neuroectodermal Tumor,CNS/Brain,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001711,PFSK-1,Embryonal Tumor,Primitive Neuroectodermal Tumor,CNS/Brain,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001670,TASK1,Embryonal Tumor,Primitive Neuroectodermal Tumor,CNS/Brain,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000984,HEC-6,Endometrial Carcinoma,Uterine Adenosquamous Carcinoma,Uterus,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000988,MFE-319,Endometrial Carcinoma,Uterine Adenosquamous Carcinoma,Uterus,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000965,RL95-2,Endometrial Carcinoma,Uterine Adenosquamous Carcinoma,Uterus,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001529,JAR,Gestational Trophoblastic Disease,Choriocarcinoma,Uterus,Fetus
+Cancer Baseline (DepMap 24Q4),ACH-001530,JEG-3,Gestational Trophoblastic Disease,Choriocarcinoma,Uterus,Fetus
+Cancer Baseline (DepMap 24Q4),ACH-002021,T3M-3,Gestational Trophoblastic Disease,Choriocarcinoma,Uterus,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000415,BICR 6,Head and Neck Squamous Cell Carcinoma,Hypopharynx Squamous Cell Carcinoma,Head and Neck,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000846,FaDu,Head and Neck Squamous Cell Carcinoma,Hypopharynx Squamous Cell Carcinoma,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000618,SNU-1041,Head and Neck Squamous Cell Carcinoma,Hypopharynx Squamous Cell Carcinoma,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000288,BT-549,Invasive Breast Carcinoma,"Breast Invasive Carcinoma, NOS",Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000148,Hs 578T,Invasive Breast Carcinoma,"Breast Invasive Carcinoma, NOS",Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000573,MDA-MB-436,Invasive Breast Carcinoma,"Breast Invasive Carcinoma, NOS",Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001794,93T449,Liposarcoma,Well-Differentiated Liposarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001795,94T778,Liposarcoma,Well-Differentiated Liposarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001796,95T1000,Liposarcoma,Well-Differentiated Liposarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000287,NU-DUL-1,Mature B-Cell Neoplasms,Activated B-cell Type,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000158,OCI-LY3,Mature B-Cell Neoplasms,Activated B-cell Type,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000398,RI-1,Mature B-Cell Neoplasms,Activated B-cell Type,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001060,DL-40,Mature T and NK Neoplasms,Anaplastic Large-Cell Lymphoma ALK Negative,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001068,FE-PD,Mature T and NK Neoplasms,Anaplastic Large-Cell Lymphoma ALK Negative,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001119,Mac-2A,Mature T and NK Neoplasms,Anaplastic Large-Cell Lymphoma ALK Negative,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000687,CI-1,Non-Hodgkin Lymphoma,Mature B-Cell Neoplasms,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000583,MC116,Non-Hodgkin Lymphoma,Mature B-Cell Neoplasms,Lymphoid,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001642,SCC-3,Non-Hodgkin Lymphoma,Mature B-Cell Neoplasms,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000061,HH,Non-Hodgkin Lymphoma,Mature T and NK Neoplasms,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000077,MJ,Non-Hodgkin Lymphoma,Mature T and NK Neoplasms,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001197,SMZ-1,Non-Hodgkin Lymphoma,Mature T and NK Neoplasms,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000901,HCC-1359,Non-Small Cell Lung Cancer,Giant Cell Carcinoma of the Lung,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000438,Lu-65,Non-Small Cell Lung Cancer,Giant Cell Carcinoma of the Lung,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000444,LU99,Non-Small Cell Lung Cancer,Giant Cell Carcinoma of the Lung,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-003471,CCLF_THYR_0006_T,Well-Differentiated Thyroid Cancer,Papillary Thyroid Cancer,Thyroid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002440,CCLF_THYR_0008_T,Well-Differentiated Thyroid Cancer,Papillary Thyroid Cancer,Thyroid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001528,IHH-4,Well-Differentiated Thyroid Cancer,Papillary Thyroid Cancer,Thyroid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002653,JIH-5,Acute Leukemias of Ambiguous Lineage,Acute Leukemias of Ambiguous Lineage,Myeloid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002060,MY,Acute Leukemias of Ambiguous Lineage,Acute Leukemias of Ambiguous Lineage,Myeloid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002668,KASUMI-3,Acute Myeloid Leukemia,AML with Minimal Differentiation,Myeloid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002716,MO-91,Acute Myeloid Leukemia,AML with Minimal Differentiation,Myeloid,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000641,CMK,Acute Myeloid Leukemia,Myeloid Leukemia Associated with Down Syndrome,Myeloid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001036,CMK-11-5,Acute Myeloid Leukemia,Myeloid Leukemia Associated with Down Syndrome,Myeloid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000108,KP-3,Adenosquamous Carcinoma of the Pancreas,Adenosquamous Carcinoma of the Pancreas,Pancreas,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000685,L3.3,Adenosquamous Carcinoma of the Pancreas,Adenosquamous Carcinoma of the Pancreas,Pancreas,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000020,MHH-CALL-2,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma with Hypodiploidy,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001993,NALM-16,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma with Hypodiploidy,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001736,HB1119,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma with t(12;21)(p13.2;q22.1); ETV6-RUNX1,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000960,Reh,B-Lymphoblastic Leukemia/Lymphoma,B-Lymphoblastic Leukemia/Lymphoma with t(12;21)(p13.2;q22.1); ETV6-RUNX1,Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000156,MHH-CALL-4,B-Lymphoblastic Leukemia/Lymphoma,"B-Lymphoblastic Leukemia/Lymphoma, BCR-ABL1 Like",Lymphoid,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000492,MUTZ-5,B-Lymphoblastic Leukemia/Lymphoma,"B-Lymphoblastic Leukemia/Lymphoma, BCR-ABL1 Like",Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000839,SCaBER,Bladder Squamous Cell Carcinoma,Bladder Squamous Cell Carcinoma,Bladder/Urinary Tract,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001411,UM-UC-5,Bladder Squamous Cell Carcinoma,Bladder Squamous Cell Carcinoma,Bladder/Urinary Tract,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001525,HT-3,Cervical Adenocarcinoma,Cervical Adenocarcinoma,Cervix,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001650,SISO,Cervical Adenocarcinoma,Cervical Adenocarcinoma,Cervix,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000516,CAL-78,Chondrosarcoma,Dedifferentiated Chondrosarcoma,Bone,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002781,NCC-dCS1-C1,Chondrosarcoma,Dedifferentiated Chondrosarcoma,Bone,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002792,NCC-CCS1B-C1,Clear Cell Sarcoma,Clear Cell Sarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001667,SU-CCS-1,Clear Cell Sarcoma,Clear Cell Sarcoma,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001456,C125PM,Colorectal Adenocarcinoma,Colorectal Adenocarcinoma,Bowel,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-002932,CCLF_NEURO_0001_T,Colorectal Adenocarcinoma,Colorectal Adenocarcinoma,Bowel,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002843,CCLF_RARE_0020_T,Desmoid/Aggressive Fibromatosis,Desmoid/Aggressive Fibromatosis,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-002844,CCLF_RARE_0025_T,Desmoid/Aggressive Fibromatosis,Desmoid/Aggressive Fibromatosis,Soft Tissue,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000883,SW 1783,Diffuse Glioma,Anaplastic Astrocytoma,CNS/Brain,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002806,TB096,Diffuse Glioma,Anaplastic Astrocytoma,CNS/Brain,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000756,GI-1,Diffuse Glioma,Gliosarcoma,CNS/Brain,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000273,SF539,Diffuse Glioma,Gliosarcoma,CNS/Brain,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001433,CCLF_PEDS_0008_T,Epithelioid Sarcoma,Epithelioid Sarcoma,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-001702,VA-ES-BJ,Epithelioid Sarcoma,Epithelioid Sarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000793,KATO III,Esophagogastric Adenocarcinoma,Signet Ring Cell Carcinoma of the Stomach,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000736,SNU-601,Esophagogastric Adenocarcinoma,Signet Ring Cell Carcinoma of the Stomach,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000560,ECC10,Esophagogastric Adenocarcinoma,Small Cell Carcinoma of the Stomach,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000225,ECC12,Esophagogastric Adenocarcinoma,Small Cell Carcinoma of the Stomach,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001385,RPMI 2650,"Head and Neck Carcinoma, Other",NUT Midline Carcinoma of the Head and Neck,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001676,Ty-82,"Head and Neck Carcinoma, Other",NUT Midline Carcinoma of the Head and Neck,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000207,Detroit 562,Head and Neck Squamous Cell Carcinoma,Oropharynx Squamous Cell Carcinoma,Head and Neck,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001700,UPCI-SCC-172,Head and Neck Squamous Cell Carcinoma,Oropharynx Squamous Cell Carcinoma,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001533,KARPAS 1718,Mature B-Cell Neoplasms,Splenic Marginal Zone Lymphoma,Lymphoid,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-002062,SLVL,Mature B-Cell Neoplasms,Splenic Marginal Zone Lymphoma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002794,NCC-MFS1-C1,Myxofibrosarcoma,Myxofibrosarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-003183,NRH-MFS3,Myxofibrosarcoma,Myxofibrosarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001502,GCT-27,Non-Seminomatous Germ Cell Tumor,Teratoma,Testis,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001668,SUSA,Non-Seminomatous Germ Cell Tumor,Teratoma,Testis,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000143,HCC2429,Non-Small Cell Lung Cancer,NUT Carcinoma of the Lung,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002034,T3M-11,Non-Small Cell Lung Cancer,NUT Carcinoma of the Lung,Lung,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-000046,ACHN,Renal Cell Carcinoma,Papillary Renal Cell Carcinoma,Kidney,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000234,Caki-2,Renal Cell Carcinoma,Papillary Renal Cell Carcinoma,Kidney,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001100,KHYG-1,T-Lymphoblastic Leukemia/Lymphoma,Natural Killer (NK) Cell Lymphoblastic Leukemia/Lymphoma (NKCLL),Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001132,MTA,T-Lymphoblastic Leukemia/Lymphoma,Natural Killer (NK) Cell Lymphoblastic Leukemia/Lymphoma (NKCLL),Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000973,639-V,Urethral Cancer,Urethral Urothelial Carcinoma,Bladder/Urinary Tract,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001408,UM-UC-14,Urethral Cancer,Urethral Urothelial Carcinoma,Bladder/Urinary Tract,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-001655,SKN,Uterine Sarcoma/Mesenchymal,Uterine Leiomyosarcoma,Uterus,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000939,SK-UT-1,Uterine Sarcoma/Mesenchymal,Uterine Leiomyosarcoma,Uterus,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001656,SKNO-1,Acute Myeloid Leukemia,AML with Maturation,Myeloid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000084,MUTZ-3,Acute Myeloid Leukemia,"AML with inv(3)(q21.3q26.2) or t(3;3)(q21.3;q26.2); GATA2, MECOM",Myeloid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-003125,ASPS-KY,Alveolar Soft Part Sarcoma,Alveolar Soft Part Sarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001820,COLO 824,"Breast Neoplasm, NOS","Breast Neoplasm, NOS",Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001519,H-EMC-SS,Chondrosarcoma,Extraskeletal Myxoid Chondrosarcoma,Bone,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002798,NCC-DFSP2-C1,Dermatofibrosarcoma Protuberans,Dermatofibrosarcoma Protuberans,Skin,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000397,TEN,Endometrial Carcinoma,Uterine Clear Cell Carcinoma,Uterus,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001496,ESO26,Esophagogastric Adenocarcinoma,Adenocarcinoma of the Gastroesophageal Junction,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000351,MKN1,Esophagogastric Adenocarcinoma,Adenosquamous Carcinoma of the Stomach,Esophagus/Stomach,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000764,SH-10-TC,Esophagogastric Adenocarcinoma,Mucinous Stomach Adenocarcinoma,Esophagus/Stomach,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-002050,HTST,Extra Gonadal Germ Cell Tumor,Extra Gonadal Germ Cell Tumor,Other,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000054,HT-1080,Fibrosarcoma,Fibrosarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002665,JVE-367,Gastrointestinal Neuroendocrine Tumors,High-Grade Neuroendocrine Carcinoma of the Colon and Rectum,Bowel,Adult
+Cancer Baseline (DepMap 24Q4),ACH-003191,NRH-GCT2,Giant Cell Tumor of Bone,Giant Cell Tumor of Bone,Bone,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002019,HOKUG,Glassy Cell Carcinoma of the Cervix,Glassy Cell Carcinoma of the Cervix,Cervix,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002044,HSQ-89,Head and Neck Squamous Cell Carcinoma,Sinonasal Squamous Cell Carcinoma,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001853,KMCH-1,Hepatocellular Carcinoma plus Intrahepatic Cholangiocarcinoma,Hepatocellular Carcinoma plus Intrahepatic Cholangiocarcinoma,Liver,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001861,TGBC1TKB,Intracholecystic Papillary Neoplasm,Gallbladder Cancer,Biliary Tract,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-002647,CCC-5,Intraductal Papillary Neoplasm of the Bile Duct,Cholangiocarcinoma,Biliary Tract,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001662,SNU-2372,Invasive Breast Carcinoma,"Breast Invasive Cancer, NOS",Breast,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000775,NCI-H727,Lung Neuroendocrine Tumor,Lung Carcinoid,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000346,JVM-3,Mature B-Cell Neoplasms,B-Cell Prolymphocytic Leukemia,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001708,WSU-FSCCL,Mature B-Cell Neoplasms,Follicular Lymphoma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001571,Mo,Mature B-Cell Neoplasms,Hairy Cell Leukemia,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001679,U-2973,Mature B-Cell Neoplasms,"High-Grade B-Cell Lymphoma, with MYC and BCL2 and/or BCL6 Rearrangements",Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001147,OCI-Ly12,Mature T and NK Neoplasms,Follicular T-Cell Lymphoma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001057,DERL-2,Mature T and NK Neoplasms,Hepatosplenic T-cell Lymphoma,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000612,HuT 102,Mature T and NK Neoplasms,Mycosis Fungoides,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000509,HuT 78,Mature T and NK Neoplasms,Sezary Syndrome,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-003463,CCLF_HEME_0004_T,Mature T and NK Neoplasms,T-Cell Prolymphocytic Leukemia,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001341,DoTc2 4510,Mixed Cervical Carcinoma,Mixed Cervical Carcinoma,Cervix,Unknown
+Cancer Baseline (DepMap 24Q4),ACH-002040,HMV-II,Mucosal Melanoma of the Vulva/Vagina,Mucosal Melanoma of the Vulva/Vagina,Vulva/Vagina,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000487,F-36P,Myelodysplastic Syndromes,Myelodysplastic Syndromes,Myeloid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000198,EOL-1,Myeloproliferative Neoplasms,"Chronic Eosinophilic Leukemia, NOS",Myeloid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001075,NCI-H292,Non-Small Cell Lung Cancer,Mucoepidermoid Carcinoma of the Lung,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002035,LCAM1,Non-Small Cell Lung Cancer,Poorly Differentiated Non-Small Cell Lung Cancer,Lung,Adult
+Cancer Baseline (DepMap 24Q4),ACH-002038,HSKTC,"Ovarian Cancer, Other","Ovarian Cancer, Other",Ovary/Fallopian Tube,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000280,SNU-840,Ovarian Epithelial Tumor,"Brenner Tumor, Malignant",Ovary/Fallopian Tube,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000688,OV7,Ovarian Epithelial Tumor,Mixed Ovarian Carcinoma,Ovary/Fallopian Tube,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001374,PA-1 [PA1],Ovarian Germ Cell Tumor,Mixed Germ Cell Tumor,Ovary/Fallopian Tube,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-000347,QGP-1,Pancreatic Neuroendocrine Tumor,Pancreatic Neuroendocrine Tumor,Pancreas,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000153,NCI-H2052,Pleural Mesothelioma,"Pleural Mesothelioma, Sarcomatoid Type",Pleura,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000456,B-CPAP,Poorly Differentiated Thyroid Cancer,Poorly Differentiated Thyroid Cancer,Thyroid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000177,NCI-H660,Prostate Small Cell Carcinoma,Prostate Small Cell Carcinoma,Prostate,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001163,CCLF_PEDS_0001_T,Renal Cell Carcinoma,Renal Medullary Carcinoma,Kidney,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-002787,NCC-pRMS1-C1,Rhabdomyosarcoma,Pleomorphic Rhabdomyosarcoma,Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000051,TE 617.T,Rhabdomyosarcoma,Rhabdomyosarcoma,Soft Tissue,Pediatric
+Cancer Baseline (DepMap 24Q4),ACH-002711,UM-HACC-2A,Salivary Carcinoma,Adenoid Cystic Carcinoma,Head and Neck,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000037,S-117,"Sarcoma, NOS","Sarcoma, NOS",Soft Tissue,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000538,HUTU80,Small Bowel Cancer,Duodenal Adenocarcinoma,Bowel,Adult
+Cancer Baseline (DepMap 24Q4),ACH-001400,SW 954,Squamous Cell Carcinoma of the Vulva/Vagina,Squamous Cell Carcinoma of the Vulva/Vagina,Vulva/Vagina,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000104,Loucy,T-Lymphoblastic Leukemia/Lymphoma,Early T-Cell Precursor Lymphoblastic Leukemia,Lymphoid,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000913,ESS-1,Uterine Sarcoma/Mesenchymal,Endometrial Stromal Sarcoma,Uterus,Adult
+Cancer Baseline (DepMap 24Q4),ACH-000449,MES-SA,Uterine Sarcoma/Mesenchymal,Uterine Sarcoma/Mesenchymal,Uterus,Adult

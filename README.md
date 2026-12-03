@@ -12,7 +12,7 @@ To keep existing repurposable medicines cleanly separated from hypothetical new 
 
 | List | What It Contains | Real / Approved Drug? | Machine-Readable Files |
 | :--- | :--- | :---: | :--- |
-| **LIST 1: Existing Off-Patent Generic Drugs** | Strictly off-patent / generic approved & historical small molecules screened directly against cancer and non-cancer primary human Long-COVID baselines | **Yes** *(already manufactured; ready for direct in vitro repurposing tests)* | [`data/screened_offpatent_library.csv`](data/screened_offpatent_library.csv) *(Full 2,440 Oncology Catalog)*<br>[`data/generics_12cancer_depmap.csv`](data/generics_12cancer_depmap.csv) *(12 Cancers)*<br>[`data/top_generic_candidates.csv`](data/top_generic_candidates.csv) *(A549)*<br>[`data/generics_longcovid_primary_9endotypes.csv`](data/generics_longcovid_primary_9endotypes.csv) *(9 Long-COVID Endotypes — 27 Primary Human Cells)* |
+| **LIST 1: Existing Off-Patent Generic Drugs** | Strictly off-patent / generic approved & historical small molecules screened directly against cancer (including all 192 Broad DepMap subtypes & 18 translational axes) and non-cancer primary human Long-COVID baselines | **Yes** *(already manufactured; ready for direct in vitro repurposing tests)* | [`data/generics_pan_oncology_192subtypes.csv`](data/generics_pan_oncology_192subtypes.csv) *(All 192 DepMap Subtypes)*<br>[`data/generics_pan_oncology_18dimensions.csv`](data/generics_pan_oncology_18dimensions.csv) *(18 Oncology Dimensions)*<br>[`data/screened_offpatent_library.csv`](data/screened_offpatent_library.csv) *(Full 2,440 Oncology Catalog)*<br>[`data/generics_12cancer_depmap.csv`](data/generics_12cancer_depmap.csv) *(12 Cancers)*<br>[`data/top_generic_candidates.csv`](data/top_generic_candidates.csv) *(A549)*<br>[`data/generics_longcovid_primary_9endotypes.csv`](data/generics_longcovid_primary_9endotypes.csv) *(9 Long-COVID Endotypes — 27 Primary Human Cells)* |
 | **LIST 2: Theoretical Evolved Molecular Redesigns** | **SEPARATE LIST** — brand-new hypothetical molecules evolved *in silico* by breeding & modifying off-patent generic scaffolds | **NO** *(untested computational blueprints; require synthesis & full preclinical testing)* | [`data/evolved_redesigns_12cancer_36cell.csv`](data/evolved_redesigns_12cancer_36cell.csv) *(12 Cancers)*<br>[`data/evolved_redesigns_a549.csv`](data/evolved_redesigns_a549.csv) *(A549)*<br>[`data/evolved_redesigns_longcovid_primary_22survivors.csv`](data/evolved_redesigns_longcovid_primary_22survivors.csv) *(9 Long-COVID Endotypes — 27 Primary Human Cells)* |
 
 **Strict IP-Safe Policy:** All generic lists include **only off-patent / generic and historical off-patent compounds** (explicitly excluding patented clinical drugs). All evolved redesigns in List 2 are derived from off-patent generic seed pools and released freely under **CC BY 4.0**.
@@ -101,6 +101,37 @@ Full report & biological caveats: [`docs/LONGCOVID_PRIMARY_REPORT.md`](docs/LONG
 
 ---
 
+## 1D. Pan-Oncology Complete 192-Subtype DepMap Atlas & 18 Translational Oncology Dimensions
+
+Expanded our oncology screen to cover **all 192 distinct cancer subtypes (`89` primary cancers, `435` maximally diverse Broad DepMap 24Q4 cell lines)** alongside **3 healthy primary human organ safety baselines** from the Human Protein Atlas (`cardiomyocytes`, `hepatocytes`, `proximal tubule cells`) across **`11,964` clinical small molecules** (`5,248,920` base drug-cell evaluations), followed by exact confirmation, 3-point dose-response (`0.05 / 0.5 / 5.0 µM`), blind `Compound_X` checks, strict radiocontrast/oncology/withdrawn curation, and RDKit `LargestFragmentChooser` heavy-atom salt stripping (zero multi-fragment counterions).
+
+Every subtype was then scored across **18 orthogonal translational oncology dimensions** (Immunotherapy & TME, Cell Death & Metabolism, Resistance & Metastasis Reversal, Clinical CAR-T/ADC Antigen Boosters, and Epigenetic/Vascular Control) with exact confirmation on the top off-patent leads per dimension.
+
+Full machine-readable tables: [`data/generics_pan_oncology_192subtypes.csv`](data/generics_pan_oncology_192subtypes.csv) (`957` curated rows) · [`.json`](data/generics_pan_oncology_192subtypes.json) · [`data/generics_pan_oncology_18dimensions.csv`](data/generics_pan_oncology_18dimensions.csv) (`177` curated rows) · [`.json`](data/generics_pan_oncology_18dimensions.json) · [`data/cell_lines_435_depmap_192subtypes_reference.csv`](data/cell_lines_435_depmap_192subtypes_reference.csv) · [`data/dimensions_18_signatures_reference.csv`](data/dimensions_18_signatures_reference.csv)
+
+### Standout Curated Off-Patent Generics Across the 18 Translational Dimensions *(Systemic `CLEAN` / `WATCH` Healthy-Organ Safety)*
+
+| Category | Translational Dimension | Top Systemic Off-Patent Lead (`CLEAN`/`WATCH`) | Verified Top-3 Score | Subtypes + | Organ Safety | Blind `Compound_X` / Notes |
+| :--- | :--- | :--- | :---: | :---: | :---: | :--- |
+| **Vascular / TME** | `TME_ANTI_ANGIO_HYPOXIA` | **Sildenafil** *(+ **Fingolimod** `+11.03`)* | **`+12.39`** | `180/192` | **`CLEAN`** | `anon = +11.84` *(known HIF-1α/VEGF modulation validation)* |
+| **Metabolism** | `METAB_WARBURG_LIPID_STARVE` | **Medrogestone** *(+ **Loperamide** `+16.93`)* | **`+21.46`** | `190/192` | **`CLEAN`** | `anon = +20.52` *(note: long-term progestogen meningioma caveat)* |
+| **Immuno / TME** | `IMMUNE_PHAGOCYTOSIS_CD47` | **Sulfamethizole** *(+ **Acetazolamide** `+13.08`)* | **`+15.49`** | `165/192` | **`CLEAN`** | Macrophage eat-me (`CALR/CIITA↑`, `CD47/CD24↓`) |
+| **Immuno / TME** | `IMMUNE_MHCI_COLD_TO_HOT` | **Doxycycline** | **`+9.58`** | `177/192` | `WATCH` | Cold-to-hot MHC-I & CXCL9/10/11 induction (`PD-L1↓`) |
+| **Immuno / TME** | `IMMUNE_NK_NKG2D_SENSITIZE` | **Bendroflumethiazide** | **`+16.54`** | `185/192` | `WATCH` | NK-activating NKG2D/DNAM-1 ligands (`HLA-E/ADAM10-17↓`) |
+| **Cell Death** | `DEATH_FERROPTOSIS` | **Nitazoxanide** | **`+5.88`** | `160/192` | `WATCH` | Published GPX4/iron-homeostasis ferroptosis validation |
+| **Cell Death** | `DEATH_BH3_APOPTOSIS_PRIME` | **Cefmetazole** *(+ **Moxalactam** `+8.36` `CLEAN`)* | **`+9.91`** | `172/192` | `WATCH` | Mitochondrial pro-apoptotic BH3 rheostat priming |
+| **Cell Death** | `DEATH_CELL_CYCLE_NON_SASP` | **Quinestrol** | **`+10.48`** | `191/192` | `WATCH` | `anon = +15.11` *(p21/p16/RB1 exit, anti-SASP `IL6/CXCL8↓`)* |
+| **Resistance** | `RESIST_MDR_EFFLUX_REV` | **Tolmetin** | **`+17.26`** | `189/192` | `WATCH` | Transcriptional ABC/MDR efflux & detox suppression |
+| **Resistance** | `RESIST_BRCANESS_PARP_SENS` | **Quinestrol** | **`+14.47`** | `189/192` | `WATCH` | Homologous-recombination repair suppression (`BRCA1/2, RAD51↓`) |
+| **Resistance** | `RESIST_EMT_METASTASIS_REV` | **Inamrinone** | **`+7.60`** | `162/192` | `WATCH` | Mesenchymal-to-epithelial transition (`CDH1/EPCAM↑`, `VIM/ZEB↓`) |
+| **CAR-T / ADC** | `CART_B7H3_GPNMB_GD2` | **Protriptyline** *(BBB+)* | **`+13.38`** | `162/192` | **`CLEAN`** | Novel CNS/sarcoma CAR-T booster (`Pitavastatin` `#1` `+13.82`, `TOX`) |
+| **CAR-T / ADC** | `ADC_TROP2_HER2_NECTIN4` | **Tazarotene** *(+ **Meperidine** `+15.65`)* | **`+17.26`** | `190/192` | `WATCH` | `anon = +22.15` *(solid-tumor ADC antigen induction)* |
+| **CAR-T / ADC** | `ADC_CLDN18_MSLN_FOLR1_GPC3` | **Cyclobarbital** | **`+11.70`** | `170/192` | **`CLEAN`** | Clean GI/ovarian/mesothelioma/liver ADC/CAR-T booster |
+| **CAR-T / ADC** | `CART_HEME_BCMA_CD19_CD38` | **Abiraterone Acetate** | **`+14.21`** | `191/192` | `WATCH` | Off-label non-prostate heme CAR-T/bispecific antigen booster |
+| **Epigenetic** | `EPIGEN_PRC2_YAP_COLLAPSE` | **Quinestrol** | **`+14.40`** | `192/192` | `WATCH` | PRC2/EZH2 + Hippo YAP/TAZ-TEAD suppression across all 192 subtypes |
+
+---
+
 # LIST 2: Theoretical Evolved Molecular Redesigns *(SEPARATE LIST — NOT Approved Drugs)*
 
 > **IMPORTANT DISTINCTION:** Every entry in **List 2** is a **brand-new, hypothetical molecule** designed computationally by evolving and breeding off-patent generic scaffolds (`137,476` unique PAINS/SMARTS-clean analogs across 36 cell lines, plus 3 A549 pilot campaigns). Unlike List 1, these molecules **do not exist on pharmacy shelves** — they are theoretical medicinal-chemistry blueprints showing how small, targeted structural upgrades might improve predicted potency, lower off-target stress, or enhance brain permeability. Every score below was verified **strictly blind (`Compound_X`, drug name hidden)** and cross-tested across all 3 cell lines of each cancer.
@@ -158,6 +189,10 @@ Full 22-survivor table: [`data/evolved_redesigns_longcovid_primary_22survivors.c
 ## Repository Contents
 
 ### List 1 — Existing Off-Patent Generic Drugs, Clinical Benchmarks & Reproducibility
+- [`data/generics_pan_oncology_192subtypes.csv`](data/generics_pan_oncology_192subtypes.csv) & [`.json`](data/generics_pan_oncology_192subtypes.json) — 957 curated, heavy-atom salt-stripped off-patent non-oncology generic hits across **all 192 Broad DepMap 24Q4 cancer subtypes** (with Heart/Liver/Kidney healthy-organ safety flags, 3-axis scores, 3-dose checks, and blind `Compound_X` verification).
+- [`data/generics_pan_oncology_18dimensions.csv`](data/generics_pan_oncology_18dimensions.csv) & [`.json`](data/generics_pan_oncology_18dimensions.json) — 177 curated off-patent generic leads + precision subtype hits across **18 orthogonal translational oncology dimensions** (Immunotherapy, Ferroptosis, BH3 Priming, Warburg Starvation, MDR/BRCAness/EMT Reversal, CAR-T/ADC Antigen Boosters, PRC2/YAP Collapse, and Anti-Angiogenesis).
+- [`data/cell_lines_435_depmap_192subtypes_reference.csv`](data/cell_lines_435_depmap_192subtypes_reference.csv) — Exact DepMap `ACH-XXXXXX` mapping for all **435 cancer cell lines** (192 subtypes) + **3 HPA healthy primary organ safety controls**.
+- [`data/dimensions_18_signatures_reference.csv`](data/dimensions_18_signatures_reference.csv) — Exact `up_genes`, `dn_genes`, and stress weights for all **18 translational oncology dimensions** for independent verification via `scripts/verify_single_drug.py`.
 - [`data/generics_longcovid_primary_9endotypes.csv`](data/generics_longcovid_primary_9endotypes.csv) & [`.json`](data/generics_longcovid_primary_9endotypes.json) — 108 evaluated off-patent generic rows across 9 Long-COVID endotypes on **27 HPA non-cancerous primary human cell types** (with raw & `+Mid` relative scores, per-cell breakdowns, and chronic-safety/route curation).
 - [`data/benchmarks_longcovid_primary_clinical_trials.csv`](data/benchmarks_longcovid_primary_clinical_trials.csv) & [`.json`](data/benchmarks_longcovid_primary_clinical_trials.json) — 180 zero-shot clinical-trial benchmark evaluations (20 active/published Long-COVID trial drugs × 9 endotypes) across all 27 primary human cell types.
 - [`data/primary_cells_longcovid_27_reference.csv`](data/primary_cells_longcovid_27_reference.csv) — Exact mapping of all **27 Human Protein Atlas primary human cell types**, per-cell median off-patent calibration baselines, and 9-endotype gene signatures.
