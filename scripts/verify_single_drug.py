@@ -35,11 +35,49 @@ Example usage:
 import argparse
 import csv
 import json
+import re
+import sys
 from pathlib import Path
 
 import numpy as np
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
+
+_SMILES_HEAVY_ATOM_RE = re.compile(
+    r"Cl|Br|Si|Na|Ca|Mg|Zn|Fe|Bi|Al|Li|Se|As|Pt|Au|Ag|Gd|Ba|Sr|Mn|Cu|Co|Ni|Ti|Zr|Hg|Pb|Sn|Sb|Te|[BCNOPSFIbcnops]"
+)
+
+
+def _count_smiles_heavy_atoms(smiles: str) -> int:
+    """Approximate heavy-atom count for a SMILES fragment without requiring RDKit."""
+    return len(_SMILES_HEAVY_ATOM_RE.findall(smiles))
+
+
+def strip_salt_parent_smiles(smiles: str) -> str:
+    """Return the active parent fragment from a multi-fragment salt SMILES.
+
+    Uses RDKit LargestFragmentChooser when available and falls back to selecting
+    the fragment with the most heavy atoms (avoiding string-length selection,
+    which can prefer stereochemistry-heavy counterions such as tartrate or
+    meglumine over the active parent drug).
+    """
+    smiles = smiles.strip()
+    if "." not in smiles:
+        return smiles
+    try:
+        from rdkit import Chem
+        from rdkit.Chem.MolStandardize import rdMolStandardize
+
+        mol = Chem.MolFromSmiles(smiles)
+        if mol is not None:
+            chooser = rdMolStandardize.LargestFragmentChooser(preferOrganic=True)
+            parent = chooser.choose(mol)
+            if parent is not None:
+                return Chem.MolToSmiles(parent, canonical=True, kekuleSmiles=False)
+    except Exception:
+        pass
+    frags = [f for f in smiles.split(".") if f]
+    return max(frags, key=lambda f: (_count_smiles_heavy_atoms(f), len(f)))
 
 PREAMBLE = (
     "Examine how the single-cell sample, captured in 'Source:', responds "
@@ -165,6 +203,11 @@ def main():
     p.add_argument("--program", required=True, help="Program ID from data/disease_signatures_reference.csv")
     p.add_argument("--drug", required=True, help="Drug name (or 'Compound_X' for blind chemical check)")
     p.add_argument("--smiles", required=True, help="RDKit canonical aromatic SMILES string")
+    p.add_argument(
+        "--strip-salt",
+        action="store_true",
+        help="Strip salt counterions from multi-fragment SMILES by largest heavy-atom fragment (RDKit or heavy-atom fallback)",
+    )
     p.add_argument("--conc", type=float, default=0.5, help="Concentration in uM (default: 0.5)")
     p.add_argument("--depmap-csv", default="", help="Optional path to Broad DepMap OmicsExpressionProteinCodingGenesTPMLogp1.csv")
     p.add_argument("--depmap-id", default="", help="DepMap Model ID (e.g. ACH-000601 for PANC-1)")
@@ -173,6 +216,18 @@ def main():
     p.add_argument("--lc-state", action="store_true", help="Apply active Long-COVID transcriptional state perturbation to HPA baseline")
     p.add_argument("--tahoe-cell-idx", type=int, default=0, help="Fallback Tahoe A549 cell index if no DepMap/HPA baseline provided")
     args = p.parse_args()
+
+    query_smiles = args.smiles.strip()
+    if "." in query_smiles:
+        if args.strip_salt:
+            stripped = strip_salt_parent_smiles(query_smiles)
+            print(f"[strip-salt] {query_smiles} -> {stripped}", file=sys.stderr)
+            query_smiles = stripped
+        else:
+            print(
+                "[warning] Multi-fragment salt SMILES detected; pass --strip-salt to isolate the largest heavy-atom parent fragment.",
+                file=sys.stderr,
+            )
 
     repo_root = Path(__file__).resolve().parent.parent
     sig = load_signature(repo_root / "data/disease_signatures_reference.csv", args.program)
@@ -198,7 +253,7 @@ def main():
     minus_id = tokenizer.encode("-", add_special_tokens=False)[0]
 
     du, dd = score_one_stock_hf(model, tokenizer, tok_ids, plus_id, minus_id, build_canonical_prompt("DMSO", DMSO_SMILES, 0.0, src_str, mg_str))
-    lu, ld = score_one_stock_hf(model, tokenizer, tok_ids, plus_id, minus_id, build_canonical_prompt(args.drug, args.smiles, args.conc, src_str, mg_str))
+    lu, ld = score_one_stock_hf(model, tokenizer, tok_ids, plus_id, minus_id, build_canonical_prompt(args.drug, query_smiles, args.conc, src_str, mg_str))
 
     u_sh = (lu - du) - float(np.mean(lu - du))
     d_sh = (ld - dd) - float(np.mean(ld - dd))
@@ -227,7 +282,7 @@ def main():
     )
     print(f"Program        : {sig['program_id']} ({sig['title']})")
     print(f"Cell Baseline  : {baseline_label}")
-    print(f"Drug / SMILES  : {args.drug} @ {args.conc} uM | {args.smiles}")
+    print(f"Drug / SMILES  : {args.drug} @ {args.conc} uM | {query_smiles}")
     print(f"Target Effect  : {eff:+.3f}  (up={up_eff:+.3f}, dn={dn_eff:+.3f})")
     print(f"UPR Stress     : {stress:+.3f}  (weight={sig['stress_weight']})")
     if sig["escape_genes"]:

@@ -380,7 +380,7 @@
       "dose_0.05_0.5_5.0_uM": "[5.251, 7.807, 5.182]",
       "monotonic_dose": false,
       "anon_smiles_cos": 0.9907,
-      "canonical_smiles": "O=C(O)[C@H](O)[C@@H](O)C(=O)O"
+      "canonical_smiles": "Brc1c(NC2=NCCN2)ccc2nccnc12"
     },
     {
       "cancer_id": "PED_EWING",
