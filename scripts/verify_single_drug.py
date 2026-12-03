@@ -21,6 +21,16 @@ Example usage:
     --program ADULT_PDAC \
     --drug "Furosemide" \
     --smiles "NS(=O)(=O)c1cc(C(=O)O)c(NCc2ccco2)cc1Cl"
+
+  # Verify a Non-Cancer Primary Human Long-COVID prediction (requires Human Protein Atlas rna_single_cell_type.tsv):
+  python scripts/verify_single_drug.py \
+    --model google/cellgemma-e4b \
+    --hpa-tsv rna_single_cell_type.tsv \
+    --hpa-cell-type "macrophages" \
+    --lc-state \
+    --program LC_IFN_MYELOID \
+    --drug "Compound_X" \
+    --smiles "CNC1(c2ccccc2Cc2cccc(C)n2)CCCCC1"
 """
 import argparse
 import csv
@@ -60,7 +70,16 @@ def build_canonical_prompt(drug_name: str, smiles: str, conc_um: float, src_str:
     return f"<bos><|turn>user\n{body}<turn|>\n<|turn>model\n"
 
 
-def load_baseline_strings(model_path: Path, depmap_csv: str, depmap_id: str, tahoe_cell_idx: int):
+def load_baseline_strings(
+    model_path: Path,
+    depmap_csv: str,
+    depmap_id: str,
+    tahoe_cell_idx: int,
+    hpa_tsv: str = "",
+    hpa_cell_type: str = "",
+    lc_state: bool = False,
+    sig: dict = None,
+):
     ctrl_all = json.loads((model_path / "controls_sample.json").read_text(encoding="utf-8"))["tahoe"]
     genes = [g.upper() for g in ctrl_all["genes"]]
     g2i = {g: i for i, g in enumerate(genes)}
@@ -70,7 +89,42 @@ def load_baseline_strings(model_path: Path, depmap_csv: str, depmap_id: str, tah
     }
     mean_vec = np.array([mean_d[g] for g in genes], dtype=np.float32)
 
-    if depmap_csv and depmap_id:
+    if hpa_tsv and hpa_cell_type:
+        vec = np.zeros(len(genes), dtype=np.float32)
+        target_ct = hpa_cell_type.strip().lower()
+        found = False
+        with open(hpa_tsv, "r", encoding="utf-8") as f:
+            r = csv.reader(f, delimiter="\t")
+            next(r)
+            for row in r:
+                if len(row) < 4:
+                    continue
+                if row[2].strip().lower() != target_ct:
+                    continue
+                found = True
+                g = row[1].strip().upper()
+                if g in g2i:
+                    try:
+                        ncpm = float(row[3])
+                    except ValueError:
+                        continue
+                    vec[g2i[g]] = np.log2(1.0 + max(0.0, ncpm))
+        if not found:
+            raise KeyError(f"HPA cell type '{hpa_cell_type}' not found in {hpa_tsv}")
+        if lc_state and sig is not None:
+            nz = vec[vec > 0]
+            p99 = float(np.percentile(nz, 99.0)) if len(nz) > 0 else 8.0
+            p95 = float(np.percentile(nz, 95.0)) if len(nz) > 0 else 6.0
+            dn_genes = sig["dn_genes"].split()
+            up_genes = sig["up_genes"].split()
+            for rank_i, g in enumerate(dn_genes):
+                if g in g2i:
+                    gi = g2i[g]
+                    vec[gi] = max(vec[gi] + 3.5, p95 + 1.5 + (p99 - p95) * (1.0 - rank_i / max(1, len(dn_genes))))
+            for g in up_genes:
+                if g in g2i:
+                    vec[g2i[g]] = max(0.0, vec[g2i[g]] * 0.15)
+    elif depmap_csv and depmap_id:
         vec = np.zeros(len(genes), dtype=np.float32)
         found = False
         with open(depmap_csv, "r", encoding="utf-8") as f:
@@ -114,14 +168,26 @@ def main():
     p.add_argument("--conc", type=float, default=0.5, help="Concentration in uM (default: 0.5)")
     p.add_argument("--depmap-csv", default="", help="Optional path to Broad DepMap OmicsExpressionProteinCodingGenesTPMLogp1.csv")
     p.add_argument("--depmap-id", default="", help="DepMap Model ID (e.g. ACH-000601 for PANC-1)")
-    p.add_argument("--tahoe-cell-idx", type=int, default=0, help="Fallback Tahoe A549 cell index if no DepMap CSV provided")
+    p.add_argument("--hpa-tsv", default="", help="Optional path to Human Protein Atlas rna_single_cell_type.tsv")
+    p.add_argument("--hpa-cell-type", default="", help="HPA primary human cell type (e.g. 'macrophages', 'vascular endothelial cells')")
+    p.add_argument("--lc-state", action="store_true", help="Apply active Long-COVID transcriptional state perturbation to HPA baseline")
+    p.add_argument("--tahoe-cell-idx", type=int, default=0, help="Fallback Tahoe A549 cell index if no DepMap/HPA baseline provided")
     args = p.parse_args()
 
     repo_root = Path(__file__).resolve().parent.parent
     sig = load_signature(repo_root / "data/disease_signatures_reference.csv", args.program)
     model_path = Path(args.model)
 
-    genes, g2i, src_str, mg_str = load_baseline_strings(model_path, args.depmap_csv, args.depmap_id, args.tahoe_cell_idx)
+    genes, g2i, src_str, mg_str = load_baseline_strings(
+        model_path,
+        args.depmap_csv,
+        args.depmap_id,
+        args.tahoe_cell_idx,
+        hpa_tsv=args.hpa_tsv,
+        hpa_cell_type=args.hpa_cell_type,
+        lc_state=args.lc_state,
+        sig=sig,
+    )
     tokenizer = AutoTokenizer.from_pretrained(str(model_path))
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = torch.bfloat16 if device == "cuda" else torch.float32
@@ -154,8 +220,13 @@ def main():
         - float(sig["cytotoxicity_weight"]) * max(0.0, cyto)
     )
 
+    baseline_label = (
+        f"HPA:{args.hpa_cell_type}{' (LC-state)' if args.lc_state else ''}"
+        if args.hpa_tsv and args.hpa_cell_type
+        else (args.depmap_id or f"Tahoe_A549_cell_{args.tahoe_cell_idx}")
+    )
     print(f"Program        : {sig['program_id']} ({sig['title']})")
-    print(f"Cell Baseline  : {args.depmap_id or f'Tahoe_A549_cell_{args.tahoe_cell_idx}'}")
+    print(f"Cell Baseline  : {baseline_label}")
     print(f"Drug / SMILES  : {args.drug} @ {args.conc} uM | {args.smiles}")
     print(f"Target Effect  : {eff:+.3f}  (up={up_eff:+.3f}, dn={dn_eff:+.3f})")
     print(f"UPR Stress     : {stress:+.3f}  (weight={sig['stress_weight']})")

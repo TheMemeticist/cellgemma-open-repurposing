@@ -2,7 +2,7 @@
 
 > **License: [CC BY 4.0](LICENSE) — Free for any use (commercial or non-commercial) with attribution.**
 > **Preclinical Research & *In Silico* Hypothesis Generation Only:**
-> All results in this repository are **computer-simulated predictions** generated using Google DeepMind's open-weights virtual cell model ([`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b), Apache 2.0) across public cancer cell-line baselines (`Tahoe-100M` A549 and `Broad DepMap 24Q4`). They are **not** medical advice or proven clinical treatments. Every candidate requires independent wet-lab validation.
+> All results in this repository are **computer-simulated predictions** generated using Google DeepMind's open-weights virtual cell model ([`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b), Apache 2.0) across public human cell baselines (`Tahoe-100M` A549, `Broad DepMap 24Q4`, and **Human Protein Atlas** non-cancerous primary human single-cell tissues). They are **not** medical advice or proven clinical treatments. Every candidate requires independent wet-lab validation.
 
 ---
 
@@ -12,8 +12,8 @@ To keep existing repurposable medicines cleanly separated from hypothetical new 
 
 | List | What It Contains | Real / Approved Drug? | Machine-Readable Files |
 | :--- | :--- | :---: | :--- |
-| **LIST 1: Existing Off-Patent Generic Drugs** | Strictly off-patent / generic approved & historical small molecules screened directly against cancer cell baselines | **Yes** *(already manufactured; ready for direct in vitro repurposing tests)* | [`data/screened_offpatent_library.csv`](data/screened_offpatent_library.csv) *(Full 2,440 Catalog)*<br>[`data/generics_12cancer_depmap.csv`](data/generics_12cancer_depmap.csv) *(12 Cancers)*<br>[`data/top_generic_candidates.csv`](data/top_generic_candidates.csv) *(A549)* |
-| **LIST 2: Theoretical Evolved Molecular Redesigns** | **SEPARATE LIST** — brand-new hypothetical molecules evolved *in silico* by breeding & modifying off-patent generic scaffolds | **NO** *(untested computational blueprints; require synthesis & full preclinical testing)* | [`data/evolved_redesigns_12cancer_36cell.csv`](data/evolved_redesigns_12cancer_36cell.csv) *(12 Cancers)*<br>[`data/evolved_redesigns_a549.csv`](data/evolved_redesigns_a549.csv) *(A549)* |
+| **LIST 1: Existing Off-Patent Generic Drugs** | Strictly off-patent / generic approved & historical small molecules screened directly against cancer and non-cancer primary human Long-COVID baselines | **Yes** *(already manufactured; ready for direct in vitro repurposing tests)* | [`data/screened_offpatent_library.csv`](data/screened_offpatent_library.csv) *(Full 2,440 Oncology Catalog)*<br>[`data/generics_12cancer_depmap.csv`](data/generics_12cancer_depmap.csv) *(12 Cancers)*<br>[`data/top_generic_candidates.csv`](data/top_generic_candidates.csv) *(A549)*<br>[`data/generics_longcovid_primary_9endotypes.csv`](data/generics_longcovid_primary_9endotypes.csv) *(9 Long-COVID Endotypes — 27 Primary Human Cells)* |
+| **LIST 2: Theoretical Evolved Molecular Redesigns** | **SEPARATE LIST** — brand-new hypothetical molecules evolved *in silico* by breeding & modifying off-patent generic scaffolds | **NO** *(untested computational blueprints; require synthesis & full preclinical testing)* | [`data/evolved_redesigns_12cancer_36cell.csv`](data/evolved_redesigns_12cancer_36cell.csv) *(12 Cancers)*<br>[`data/evolved_redesigns_a549.csv`](data/evolved_redesigns_a549.csv) *(A549)*<br>[`data/evolved_redesigns_longcovid_primary_22survivors.csv`](data/evolved_redesigns_longcovid_primary_22survivors.csv) *(9 Long-COVID Endotypes — 27 Primary Human Cells)* |
 
 **Strict IP-Safe Policy:** All generic lists include **only off-patent / generic and historical off-patent compounds** (explicitly excluding patented clinical drugs). All evolved redesigns in List 2 are derived from off-patent generic seed pools and released freely under **CC BY 4.0**.
 
@@ -81,6 +81,26 @@ Screened **12,136 clinical small molecules** across **10 maximally diverse Tahoe
 
 ---
 
+## 1C. Non-Cancerous Primary Human Long-COVID (PASC) — 9 Endotypes × 27 Primary Human Cell Types
+
+To eliminate immortalized cancer-cell artifacts, we screened **12,136 clinical small molecules** across **27 authentic, non-cancerous primary human single-cell baselines** from the Human Protein Atlas (3 tissue-matched primary human cell types per endotype — including microglia, astrocytes, brain excitatory neurons, vascular endothelium, pericytes, skeletal myonuclei, cardiomyocytes, enteroendocrine cells, mast cells, basophils, plasma cells, and alveolar type 2 cells) perturbed into an active Long-COVID transcriptional state, alongside **20 active/published Long-COVID clinical-trial benchmarks** evaluated zero-shot.
+
+Full report & biological caveats: [`docs/LONGCOVID_PRIMARY_REPORT.md`](docs/LONGCOVID_PRIMARY_REPORT.md) · Data: [`data/generics_longcovid_primary_9endotypes.csv`](data/generics_longcovid_primary_9endotypes.csv) · [`data/benchmarks_longcovid_primary_clinical_trials.csv`](data/benchmarks_longcovid_primary_clinical_trials.csv) · [`data/primary_cells_longcovid_27_reference.csv`](data/primary_cells_longcovid_27_reference.csv)
+
+| Long-COVID Endotype (3 Primary Human Cell Types) | BBB | Top Zero-Shot Clinical-Trial Anchors (`Raw` / `+Mid`) | Top Vetted Systemic Oral Off-Patent Generics (`Raw` / `+Mid`) |
+| :--- | :---: | :--- | :--- |
+| **IFN / Myeloid** (`monocytes, macrophages, cdcs`) | No | **Fluvoxamine** (`+3.34` / `+7.78`, `3/3`), **Aspirin** (`-0.07` / `+4.37`, `3/3`) | **Fluvoxamine** (`+3.34`), **Nomegestrol** (`+2.04` / `+6.48`), **Doxylamine** (`+1.72` / `+6.16`) |
+| **Mito / OXPHOS** (`myonuclei, cardiomyocytes, myosatellite cells`) | No | **Celecoxib** (`+1.72` / `+3.59`, `3/3`), **Doxycycline** (`+0.80` / `+2.66`, `3/3`) | **Carbamazepine** (`+7.15` / `+9.02`), **Phenylephrine** (`+6.75` / `+8.62`), **Loperamide** (`+4.83`) |
+| **Vascular / Microclot** (`vascular endothelium, pericytes, lymphatic endothelium`) | No | **Metformin** (`+2.53` / `+3.96`, `3/3`), **Pentoxifylline** (`+2.25` / `+3.68`), **Maraviroc** (`+1.68`) | **Verapamil** (`+2.03` / `+3.47`, `3/3`), **Ornidazole** (`+1.35`), **Procainamide** (`+0.92`) |
+| **Brain Fog** (`microglia, astrocytes, brain excitatory neurons`) | **Yes** | **Fluvoxamine** (`+4.45` / `+6.48`, `3/3`), **Doxycycline** (`+0.31` / `+2.34`, `3/3`) | **Medrogestone** (`+5.20` / `+7.22`), **Fluvoxamine** (`+4.45`), **Phenylephrine** (`+2.96`), **Carbamazepine** (`+2.19`) |
+| **T-Cell Exhaustion** (`t-cells, nk-cells, innate lymphoid cells`) | No | **Fluvoxamine** (`+4.29` / `+5.79`, `3/3`), **Pioglitazone** (`+1.28` / `+2.78`, `3/3`) | **Medrogestone** (`+6.68` / `+8.17`), **Fluvoxamine** (`+4.29`), **Tolmetin** (`+1.13`) |
+| **GI / Serotonin** (`enterocytes, colonocytes, enteroendocrine cells`) | No | **Fluvoxamine** (`+3.17` / `+6.41`, `3/3`), **Pentoxifylline** (`+1.18` / `+4.41`, `3/3`) | **Abiraterone Acetate** (`+4.78` / `+8.01`), **Mifepristone** (`+3.43`), **Fluvoxamine** (`+3.17`) |
+| **Mast Cell / MCAS** (`mast cells, basophils, neutrophils`) | No | **Fluvoxamine** (`+4.77` / `+4.45`, `3/3`), **Maraviroc** (`+2.17` / `+1.85`, `3/3`) | **Fluvoxamine** (`+4.77`), **Phenylephrine** (`+4.13`), **Clopidogrel** (`+3.58`), **Mozavaptan** (`+2.54`) |
+| **B-Cell / AutoAb** (`b-cells, plasma cells, pdcs`) | No | **Doxycycline** (`-0.21` / `+4.27`, `3/3`), **Montelukast** (`-0.52` / `+3.97`, `3/3`) | **Quinine Sulfate** (`+2.28` / `+6.76`), **Medrogestone** (`+1.82` / `+6.30`), **Pyridoxine / Vit B6** (`+1.13`) |
+| **Pulmonary Fibrosis** (`alveolar type 2, fibroblasts, respiratory ciliated`) | No | **Pioglitazone** (`+1.90` / `+3.69`, `3/3`), **Fluvoxamine** (`+1.39`), **Metformin** (`+1.20`) | **Mozavaptan** (`+2.18` / `+3.97`), **Quinine Sulfate** (`+1.68`), **Sorbitol** (`+1.42`), **Ketotifen** (`+1.28`) |
+
+---
+
 # LIST 2: Theoretical Evolved Molecular Redesigns *(SEPARATE LIST — NOT Approved Drugs)*
 
 > **IMPORTANT DISTINCTION:** Every entry in **List 2** is a **brand-new, hypothetical molecule** designed computationally by evolving and breeding off-patent generic scaffolds (`137,476` unique PAINS/SMARTS-clean analogs across 36 cell lines, plus 3 A549 pilot campaigns). Unlike List 1, these molecules **do not exist on pharmacy shelves** — they are theoretical medicinal-chemistry blueprints showing how small, targeted structural upgrades might improve predicted potency, lower off-target stress, or enhance brain permeability. Every score below was verified **strictly blind (`Compound_X`, drug name hidden)** and cross-tested across all 3 cell lines of each cancer.
@@ -114,24 +134,49 @@ Full table: [`data/evolved_redesigns_a549.csv`](data/evolved_redesigns_a549.csv)
 | **GPNMB CAR-T** | **Mephenesin** (`+14.49`) | **Branched Mephenesin Diol** (**`+15.67`**, **`Δ = +1.18`**) | **`0.797`**, `2.95` | Higher GPNMB induction while lowering UPR stress to **`1.46`**. |
 | **MYC Suppression** | **Abiraterone** (`+8.78`) | **High-QED Aza-Steroid Analog** (**`+9.24`**, **`Δ = +0.46`**) | **`0.715`**, `4.52` | Raised drug-likeness QED from `0.460` → **`0.715`** (`UPR = 1.78`). |
 
+## 2C. Non-Cancerous Primary Human Long-COVID (PASC) — 22 Verified Theoretical Blueprints
+
+Evolved `92,867` PAINS/Brenk/reactive-SMARTS-clean analogs exclusively from **100% off-patent generic seed pools** (`0/270` patented/≥2012 seeds; `0/27` clinical-library collisions) across all **27 HPA primary human cell types**, verified strictly blind (`Compound_X`) across all 3 tissue-matched primary cell types per endotype: **`22 / 27` (`81.5%`)** beat the best existing generic on the target primary cell and **`18 / 27` (`66.7%`)** won on **BOTH** the target primary cell and the 3-primary-cell mean (on the remaining `5/27`, existing off-patent generics held `#1`).
+
+Full 22-survivor table: [`data/evolved_redesigns_longcovid_primary_22survivors.csv`](data/evolved_redesigns_longcovid_primary_22survivors.csv) · [`.json`](data/evolved_redesigns_longcovid_primary_22survivors.json) · Full report: [`docs/LONGCOVID_PRIMARY_REPORT.md`](docs/LONGCOVID_PRIMARY_REPORT.md)
+
+![Top 6 Non-Cancer Primary Human Evolved Blueprints](figures/longcovid_primary_top6_before_after.png)
+
+| Endotype · Target Primary Cell | BBB | Off-Patent Pool Parent → Theoretical Blueprint | Target (`Seed → Evo`, Δ) | 3-Cell Mean (`Δ3c`) | MedChem (`QED`, `SA`, `TPSA`) | Key Predicted Improvement |
+| :--- | :---: | :--- | :---: | :---: | :---: | :--- |
+| **IFN Myeloid** · `macrophages` | No | **Ketamine** → **Methylpyridine-Benzyl Cyclohexylamine** | `-0.48 → +6.75` (**`+7.23`**) | **`+4.54`** (**`+2.26`**) | **`0.91`**, **`2.51`**, `24.9 Å²` | Beats Fluvoxamine (`+3.34`) across `3/3` primary myeloid lineages (`stress -0.14`). |
+| **Pulm Fibrosis** · `fibroblasts` | No | **Valdecoxib** → **Fluoro-Pyridine Valdecoxib Analog** | `+5.89 → +8.37` (**`+2.48`**) | **`+4.38`** (**`+1.89`**) | `0.70`, **`2.83`**, `125.1 Å²` | `2.3×` Pioglitazone (`+1.90`) across `3/3` primary lung cells (`death -0.51`). |
+| **GI / Serotonin** · `colonocytes` | No | **Tolmetin** → **Pyridine-Pyrrole Tolmetin Analog** | `+2.90 → +4.94` (**`+2.04`**) | **`+1.63`** (**`+1.67`**) | **`0.91`**, **`2.62`**, `55.1 Å²` | Clean carboxylic acid core with negative stress (`-0.97`). |
+| **Vascular / Clot** · `vascular endothelium` | No | **Diamthazole** → **Dicyano-Carbamate Benzothiazole** | `+4.74 → +6.23` (**`+1.49`**) | **`+4.96`** (**`+2.05`**) | `0.63`, `3.41`, `105.3 Å²` | `2.0×` Metformin (`+2.53`) across `3/3` vessel lineages; strongly cytoprotective (`death -2.29`). |
+| **Mast / MCAS** · `basophils` | No | **Imiquimod** → **Amino-Hydroxy Imidazoquinolinol** | `+9.14 → +11.39` (**`+2.25`**) | **`+6.05`** (**`+0.73`**) | `0.67`, `3.53`, `97.2 Å²` | Highest raw primary-cell score; beats Fluvoxamine (`+4.77`) across `3/3` MCAS lineages. |
+| **Brain Fog** · `brain excitatory neurons` | **Yes** | **Phenylephrine** → **Chloro-Fluoroethyl Phenylephrine** | `+1.41 → +2.23` (**`+0.82`**) | **`+2.37`** (**`+0.82`**) | **`0.81`**, `3.09`, **`32.3 Å²`** | Ideal BBB compliance (`3/3` brain positive; `microglia +4.33`, `death -0.25`). |
+
+![Non-Cancer Primary Human 27-Cell Molecular Evolution Gains](figures/longcovid_primary_27cell_gains.png)
+
 ---
 
 ## Repository Contents
 
-### List 1 — Existing Off-Patent Generic Drugs, Full Screened Catalog & Reproducibility
+### List 1 — Existing Off-Patent Generic Drugs, Clinical Benchmarks & Reproducibility
+- [`data/generics_longcovid_primary_9endotypes.csv`](data/generics_longcovid_primary_9endotypes.csv) & [`.json`](data/generics_longcovid_primary_9endotypes.json) — 108 evaluated off-patent generic rows across 9 Long-COVID endotypes on **27 HPA non-cancerous primary human cell types** (with raw & `+Mid` relative scores, per-cell breakdowns, and chronic-safety/route curation).
+- [`data/benchmarks_longcovid_primary_clinical_trials.csv`](data/benchmarks_longcovid_primary_clinical_trials.csv) & [`.json`](data/benchmarks_longcovid_primary_clinical_trials.json) — 180 zero-shot clinical-trial benchmark evaluations (20 active/published Long-COVID trial drugs × 9 endotypes) across all 27 primary human cell types.
+- [`data/primary_cells_longcovid_27_reference.csv`](data/primary_cells_longcovid_27_reference.csv) — Exact mapping of all **27 Human Protein Atlas primary human cell types**, per-cell median off-patent calibration baselines, and 9-endotype gene signatures.
 - [`data/screened_offpatent_library.csv`](data/screened_offpatent_library.csv) — **Complete 2,440-compound clean off-patent organic screened catalog** (WHO INN names, RDKit canonical SMILES, MW/TPSA/HBD/cLogP, BBB flag, plus full Stage-1 mean scores across **all 16 oncology programs**: 4 A549 + 12 cancers for independent cross-validation).
-- [`data/disease_signatures_reference.csv`](data/disease_signatures_reference.csv) — **Exact gene signatures & penalty weights** (`up_genes`, `dn_genes`, `escape_genes`, `stress_genes`) for all **16 oncology programs** so every score can be independently reproduced.
-- [`scripts/verify_single_drug.py`](scripts/verify_single_drug.py) — Standalone **unmodified stock Hugging Face** verification script to independently score any single drug + cell baseline from `google/cellgemma-e4b`.
+- [`data/disease_signatures_reference.csv`](data/disease_signatures_reference.csv) — **Exact gene signatures & penalty weights** (`up_genes`, `dn_genes`, `escape_genes`, `stress_genes`, `cytotoxicity_genes`) for all **25 programs** (4 A549 + 12 cancers + 9 Long-COVID endotypes) so every score can be independently reproduced.
+- [`scripts/verify_single_drug.py`](scripts/verify_single_drug.py) — Standalone **unmodified stock Hugging Face** verification script to independently score any single drug + cell baseline (Tahoe A549, Broad DepMap, or HPA primary human LC-state) from `google/cellgemma-e4b`.
 - [`data/generics_12cancer_depmap.csv`](data/generics_12cancer_depmap.csv) & [`.json`](data/generics_12cancer_depmap.json) — 60 clean off-patent generic hits across 12 pediatric & adult cancers, with exact DepMap cell line names & IDs (`ACH-...`).
 - [`data/cell_lines_36_reference.csv`](data/cell_lines_36_reference.csv) — Per-cell-line lookup table mapping all **36 real Broad DepMap 24Q4 cell lines** to their cancer type and top off-patent generic hits in each individual cell line.
 - [`data/top_generic_candidates.csv`](data/top_generic_candidates.csv) & [`.json`](data/top_generic_candidates.json) — 15 literature-audited off-patent generic hits in A549 lung adenocarcinoma.
 
 ### List 2 — Theoretical Evolved Molecular Redesigns *(Separate — Not Approved Drugs)*
+- [`data/evolved_redesigns_longcovid_primary_22survivors.csv`](data/evolved_redesigns_longcovid_primary_22survivors.csv) & [`.json`](data/evolved_redesigns_longcovid_primary_22survivors.json) — 22 verified off-patent-seeded theoretical blueprints across 9 Long-COVID endotypes on non-cancerous primary human cells (`18/27` winning on both target cell and 3-cell mean).
 - [`data/evolved_redesigns_12cancer_36cell.csv`](data/evolved_redesigns_12cancer_36cell.csv) & [`.json`](data/evolved_redesigns_12cancer_36cell.json) — 21 off-patent-seeded per-cell evolved blueprints across pediatric & adult cancers.
 - [`data/evolved_redesigns_a549.csv`](data/evolved_redesigns_a549.csv) & [`.json`](data/evolved_redesigns_a549.json) — 3 clean A549 immunotherapy & antigen-sensitization redesigns.
+- [`figures/longcovid_primary_top6_before_after.png`](figures/longcovid_primary_top6_before_after.png) & [`figures/longcovid_primary_27cell_gains.png`](figures/longcovid_primary_27cell_gains.png) — Primary human Long-COVID 2D molecular comparisons & 27-cell verified gain summary.
 - [`figures/evolved_top6_before_after.png`](figures/evolved_top6_before_after.png) & [`figures/evolved_36cell_gains.png`](figures/evolved_36cell_gains.png) — 12-Cancer 2D molecular comparisons & 36-cell verified gain summary.
 
 ### Documentation & License
-- [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) — Screening protocol, BBB filters, evolutionary breeding rules, verification guards, and the `Furosemide` vs. `Bumetanide` loop-diuretic cross-check.
+- [`docs/LONGCOVID_PRIMARY_REPORT.md`](docs/LONGCOVID_PRIMARY_REPORT.md) — Complete 9-endotype × 27-primary-human-cell Long-COVID (PASC) report, 20 clinical-trial benchmarks, curated off-patent generics vs. theoretical blueprints, and honest OOD caveats.
+- [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) — Screening protocol, primary human LC-state baseline construction, BBB filters, evolutionary breeding rules, verification guards, and the `Furosemide` vs. `Bumetanide` loop-diuretic cross-check.
 - [`docs/NOVELTY_AUDIT.md`](docs/NOVELTY_AUDIT.md) — Detailed literature prior-art audit for the A549 generic cohort.
 - [`LICENSE`](LICENSE) — Creative Commons Attribution 4.0 International (**CC BY 4.0** — free for any use with attribution).
