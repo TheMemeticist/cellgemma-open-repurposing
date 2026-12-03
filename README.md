@@ -1,6 +1,7 @@
 # CellGemma Open Repurposing — Off-Patent Generics & Theoretical Evolved Redesigns
 
 > **License: [CC BY 4.0](LICENSE) — Free for any use (commercial or non-commercial) with attribution.**
+> **Inference Acceleration Recipe Included:** Full end-to-end speedup specification (`~4,030×` lossless BF16 Judge, `~430,000×–832,000×` Scout, and `~9.3B×` archive rescoring) is documented in [`docs/CELLGEMMA_FAST_RECIPE.md`](docs/CELLGEMMA_FAST_RECIPE.md).
 > **Preclinical Research & *In Silico* Hypothesis Generation Only:**
 > All results in this repository are **computer-simulated predictions** generated using Google DeepMind's open-weights virtual cell model ([`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b), Apache 2.0) across public human cell baselines (`Tahoe-100M` A549, `Broad DepMap 24Q4`, and **Human Protein Atlas** non-cancerous primary human single-cell tissues). They are **not** medical advice or proven clinical treatments. Every candidate requires independent wet-lab validation.
 
@@ -33,7 +34,7 @@ Full 60-hit table (Top 5 clean off-patent organic generics per cancer): [`data/g
 | **Neuroblastoma (`MYCN`-amp)** (`IMR-32, SK-N-BE(2), KELLY`) | Pediatric | No | **Adenosine** (`+9.74`, `3/3`, `mono ✓`) | **Abiraterone Acetate** (`+8.27`, `3/3`, `mono ✓`) | **Bupropion** (`+7.97`, `3/3`, `mono ✓`) |
 | **Osteosarcoma** (`U-2 OS, 143B, Saos-2`) | Pediatric | No | **Furosemide** (`+10.26`, `3/3`) | **Labetalol** (`+7.21`, `3/3`) | **Doxycycline** (`+6.75`, `3/3`) |
 | **Medulloblastoma Group 3** (`D283, D341, D425`) | Pediatric | **Yes** | **Nomegestrol** (`+5.66`, `3/3`) | **Tolbutamide** (`+5.58`, `3/3`, `mono ✓`) | **Chlorphenoxamine** (`+3.94`, `3/3`) |
-| **Ewing Sarcoma** (`A-673, SK-N-MC, EW8`) | Pediatric | No | **Brimonidine** (`+8.62`, `3/3`) | **Atazanavir** (`+8.13`, `3/3`) | **Doxycycline** (`+8.11`, `3/3`, `mono ✓`) |
+| **Ewing Sarcoma** (`A-673, SK-N-MC, EW8`) | Pediatric | No | **Atazanavir** (`+8.13`, `3/3`) | **Doxycycline** (`+8.11`, `3/3`) | **Furosemide** (`+7.97`, `3/3`) |
 | **Rhabdomyosarcoma** (`RH-30, RH-41, RD`) | Pediatric | No | **Furosemide** (`+8.32`, `3/3`, `mono ✓`) | **Voriconazole** (`+8.07`, `3/3`, `mono ✓`) | **Cloxacillin** (`+6.07`, `3/3`, `mono ✓`) |
 | **ATRT** (`BT-12, BT-16, CHLA-06`) | Pediatric | **Yes** | **Voriconazole** (`+5.53`, `2/3`, `mono ✓`) | **Nomegestrol** (`+5.31`, `3/3`, `mono ✓`) | **Tetracaine** (`+5.06`, `3/3`) |
 | **Pediatric AML** (`MV4-11, THP-1, BDCM`) | Pediatric | No | **Furosemide** (`+15.61`, `3/3`) | **Terfenadine** (`+14.27`, `3/3`, `mono ✓`) | **Bisoprolol** (`+13.97`, `3/3`) |
@@ -211,6 +212,7 @@ Full 22-survivor table: [`data/evolved_redesigns_longcovid_primary_22survivors.c
 - [`figures/evolved_top6_before_after.png`](figures/evolved_top6_before_after.png) & [`figures/evolved_36cell_gains.png`](figures/evolved_36cell_gains.png) — 12-Cancer 2D molecular comparisons & 36-cell verified gain summary.
 
 ### Documentation & License
+- [`docs/CELLGEMMA_FAST_RECIPE.md`](docs/CELLGEMMA_FAST_RECIPE.md) — Complete, reproducible inference speedup specification (`V2-Fast` lossless BF16 Judge, `B5-Align` Scout with `S1` sliding-window mask & mixed `FP4/FP8` quantization, and algebraic LSE zero-Transformer archive rescoring).
 - [`docs/LONGCOVID_PRIMARY_REPORT.md`](docs/LONGCOVID_PRIMARY_REPORT.md) — Complete 9-endotype × 27-primary-human-cell Long-COVID (PASC) report, 20 clinical-trial benchmarks, curated off-patent generics vs. theoretical blueprints, and honest OOD caveats.
 - [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) — Screening protocol, primary human LC-state baseline construction, BBB filters, evolutionary breeding rules, verification guards, and the `Furosemide` vs. `Bumetanide` loop-diuretic cross-check.
 - [`docs/NOVELTY_AUDIT.md`](docs/NOVELTY_AUDIT.md) — Detailed literature prior-art audit for the A549 generic cohort.

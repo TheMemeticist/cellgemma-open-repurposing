@@ -56,23 +56,30 @@ def _count_smiles_heavy_atoms(smiles: str) -> int:
 def strip_salt_parent_smiles(smiles: str) -> str:
     """Return the active parent fragment from a multi-fragment salt SMILES.
 
-    Uses RDKit LargestFragmentChooser when available and falls back to selecting
-    the fragment with the most heavy atoms (avoiding string-length selection,
-    which can prefer stereochemistry-heavy counterions such as tartrate or
-    meglumine over the active parent drug).
+    Uses RDKit organic heavy-atom fragment ranking when available (avoiding both
+    string-length selection and RDKit LargestFragmentChooser's implicit-hydrogen
+    tie-break, which misselects hydrogen-rich counterions like meglumine) and
+    falls back to heavy-atom regex counting when RDKit is not installed.
     """
     smiles = smiles.strip()
     if "." not in smiles:
         return smiles
     try:
         from rdkit import Chem
-        from rdkit.Chem.MolStandardize import rdMolStandardize
+        from rdkit.Chem import Descriptors
 
         mol = Chem.MolFromSmiles(smiles)
         if mol is not None:
-            chooser = rdMolStandardize.LargestFragmentChooser(preferOrganic=True)
-            parent = chooser.choose(mol)
-            if parent is not None:
+            frags = Chem.GetMolFrags(mol, asMols=True, sanitizeFrags=True)
+            if frags:
+                parent = max(
+                    frags,
+                    key=lambda f: (
+                        1 if any(a.GetAtomicNum() == 6 for a in f.GetAtoms()) else 0,
+                        f.GetNumHeavyAtoms(),
+                        Descriptors.MolWt(f),
+                    ),
+                )
                 return Chem.MolToSmiles(parent, canonical=True, kekuleSmiles=False)
     except Exception:
         pass
@@ -89,12 +96,34 @@ PREAMBLE = (
 DMSO_SMILES = "CS(=O)C"
 
 
+DEFAULT_STRESS_GENES = (
+    "HSPA1A HSPA1B HSPA5 HSPA6 HSP90AA1 HSPH1 DNAJB1 BAG3 DDIT3 ATF3 ATF4 GDF15 SQSTM1 HMOX1"
+)
+
+
 def load_signature(sig_csv: Path, program_id: str) -> dict:
     with sig_csv.open("r", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             if row["program_id"] == program_id:
                 return row
-    raise KeyError(f"Program '{program_id}' not found in {sig_csv}")
+    dim_csv = sig_csv.parent / "dimensions_18_signatures_reference.csv"
+    if dim_csv.exists():
+        with dim_csv.open("r", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                if row["dimension_id"] == program_id:
+                    return {
+                        "program_id": row["dimension_id"],
+                        "title": row["title"],
+                        "up_genes": row["up_genes"].replace(";", " "),
+                        "dn_genes": row["dn_genes"].replace(";", " "),
+                        "stress_genes": DEFAULT_STRESS_GENES,
+                        "stress_weight": row["stress_weight"],
+                        "escape_genes": "",
+                        "escape_weight": "0.0",
+                        "cytotoxicity_genes": "",
+                        "cytotoxicity_weight": "0.0",
+                    }
+    raise KeyError(f"Program '{program_id}' not found in {sig_csv} or {dim_csv}")
 
 
 def top_k_list(vec: np.ndarray, genes: list, k: int = 1000) -> str:
@@ -259,7 +288,7 @@ def main():
     d_sh = (ld - dd) - float(np.mean(ld - dd))
 
     def mean_set(arr, gene_str):
-        idxs = [g2i[g] for g in gene_str.split() if g in g2i]
+        idxs = [g2i[g] for g in re.split(r"[\s;]+", gene_str.strip()) if g and g in g2i]
         return float(arr[idxs].mean()) if idxs else 0.0
 
     up_eff = mean_set(u_sh, sig["up_genes"])
@@ -275,6 +304,12 @@ def main():
         - float(sig["cytotoxicity_weight"]) * max(0.0, cyto)
     )
 
+    # Mitochondrial (MT-*) DEG load QC check across balanced top-24 +UP / top-24 -DOWN DEGs
+    top24_u = [genes[i] for i in np.argsort(u_sh)[::-1][:24]]
+    top24_d = [genes[i] for i in np.argsort(d_sh)[::-1][:24]]
+    mt_hits = [f"+{g}" for g in top24_u if g.startswith("MT-")] + [f"-{g}" for g in top24_d if g.startswith("MT-")]
+    mt_frac = len(mt_hits) / 48.0
+
     baseline_label = (
         f"HPA:{args.hpa_cell_type}{' (LC-state)' if args.lc_state else ''}"
         if args.hpa_tsv and args.hpa_cell_type
@@ -289,6 +324,8 @@ def main():
         print(f"Escape Penalty : {esc:+.3f}  (weight={sig['escape_weight']})")
     if sig["cytotoxicity_genes"]:
         print(f"Cytotoxicity   : {cyto:+.3f}  (weight={sig['cytotoxicity_weight']})")
+    mt_detail = f" [{', '.join(mt_hits)}]" if mt_hits else ""
+    print(f"MT-* DEG Load  : {mt_frac * 100:.1f}%  ({len(mt_hits)}/48 balanced DEGs, mt_frac={mt_frac:.4f}){mt_detail}")
     print(f"NET SCORE      : {net:+.3f}")
 
 
