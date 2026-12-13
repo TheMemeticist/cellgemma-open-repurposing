@@ -46,25 +46,41 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 _SMILES_HEAVY_ATOM_RE = re.compile(
     r"Cl|Br|Si|Na|Ca|Mg|Zn|Fe|Bi|Al|Li|Se|As|Pt|Au|Ag|Gd|Ba|Sr|Mn|Cu|Co|Ni|Ti|Zr|Hg|Pb|Sn|Sb|Te|[BCNOPSFIbcnops]"
 )
+_SMILES_CARBON_RE = re.compile(r"c|C(?![laoudsefrn])")
 
-_COMMON_COUNTERION_SMILES = frozenset({
-    # Large organic counterions that can exceed the active parent in heavy-atom count
+# Uncharged, stereochemistry-free canonical SMILES for common pharmaceutical counterions.
+# Matching after RDKit Uncharger() + isomericSmiles=False catches charged/protonated/isomeric
+# salt forms (e.g. Choline Bitartrate, Dextroamphetamine Saccharate, Isometheptene Mucate,
+# Hydroxyzine Pamoate, Tafamidis Meglumine) without fragile substring heuristics.
+_COMMON_COUNTERION_FLAT_SMILES = frozenset({
+    # Large organic counterions that can exceed active parents in heavy-atom count
     "O=C(O)c1cc2ccccc2c(Cc2c(O)c(C(=O)O)cc3ccccc23)c1O",  # pamoic / embonic acid
-    "O=C([O-])c1cc2ccccc2c(Cc2c(O)c(C(=O)[O-])cc3ccccc23)c1O",  # pamoate dianion
+    "O=C(O)C(O)C(O)C(O)C(O)C(=O)O",  # mucic / saccharic / glucaric acid
+    "O=C(O)C(O)C(O)C(O)C(O)CO",  # gluconic acid
+    "O=C(O)C(O)C(O)C(O)C(O)C(O)CO",  # glucoheptonic / gluceptic acid
+    "O=C(O)C(O)C(O)C(OC1OC(CO)C(O)C(O)C1O)C(O)CO",  # lactobionic acid
+    "O=C(O)c1ccc2ccccc2c1O",  # xinafoic acid (1-hydroxy-2-naphthoate)
+    "CCCCCCCCCCCCOS(=O)(=O)O",  # lauryl sulfate (estolate)
     # Common organic salt counterions
-    "O=C(O)[C@H](O)[C@@H](O)C(=O)O",  # L-tartaric acid
-    "O=C(O)[C@@H](O)[C@H](O)C(=O)O",  # D-tartaric acid
-    "O=C(O)C(O)C(O)C(=O)O",  # tartaric acid (achiral)
+    "O=C(O)C(O)C(O)C(=O)O",  # tartaric acid
     "O=C(O)CC(O)(CC(=O)O)C(=O)O",  # citric acid
-    "CNC[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO",  # meglumine
-    "CNC[C@@H](O)[C@H](O)[C@@H](O)[C@@H](O)CO",  # meglumine enantiomer
+    "CNCC(O)C(O)C(O)C(O)CO",  # meglumine
     "CS(=O)(=O)O",  # methanesulfonic acid (mesylate)
     "Cc1ccc(S(=O)(=O)O)cc1",  # p-toluenesulfonic acid (tosylate)
     "O=S(=O)(O)c1ccccc1",  # benzenesulfonic acid (besylate)
+    "CCS(=O)(=O)O",  # ethanesulfonic acid (esylate)
+    "O=S(=O)(O)CCO",  # isethionic acid (isethionate)
+    "O=S(=O)(O)CCS(=O)(=O)O",  # 1,2-ethanedisulfonic acid (edisylate)
+    "O=S(=O)(O)c1ccc2ccccc2c1",  # 2-naphthalenesulfonic acid (napsylate)
+    "CC1(C)C2CCC1(CS(=O)(=O)O)C(=O)C2",  # camphorsulfonic acid (camsylate)
     "O=C(O)CCC(=O)O",  # succinic acid
-    "O=C(O)/C=C/C(=O)O",  # fumaric acid
-    "O=C(O)/C=C\\C(=O)O",  # maleic acid
-    "O=C(O)C=CC(=O)O",  # fumaric / maleic acid (no stereo)
+    "O=C(O)C=CC(=O)O",  # fumaric / maleic acid
+    "O=C(O)CC(O)C(=O)O",  # malic acid
+    "CC(O)C(=O)O",  # lactic acid
+    "O=C(O)C(=O)O",  # oxalic acid
+    "O=C(O)CC(=O)O",  # malonic acid
+    "O=C(O)CCCCC(=O)O",  # adipic acid
+    "CC(=O)O",  # acetic acid
     # Inorganic counterions, acids, halides, water, metal ions
     "O=S(=O)(O)O",
     "O=P(O)(O)O",
@@ -84,18 +100,55 @@ _COMMON_COUNTERION_SMILES = frozenset({
     "[Zn+2]",
 })
 
-_PURE_EXCIPIENT_SMILES = {
-    "CNC[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO": "Meglumine",
-    "CNC[C@@H](O)[C@H](O)[C@@H](O)[C@@H](O)CO": "Meglumine",
+# Fallback lookup (stereo-bearing + uncharged canonical strings) when RDKit is absent.
+_FALLBACK_COUNTERION_SMILES = _COMMON_COUNTERION_FLAT_SMILES | frozenset({
+    "O=C([O-])c1cc2ccccc2c(Cc2c(O)c(C(=O)[O-])cc3ccccc23)c1O",
+    "O=C(O)[C@H](O)[C@@H](O)C(=O)O",
+    "O=C(O)[C@@H](O)[C@H](O)C(=O)O",
+    "O=C([O-])[C@H](O)[C@@H](O)C(=O)O",
+    "O=C([O-])C(O)C(O)C(=O)O",
+    "CNC[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO",
+    "CNC[C@@H](O)[C@H](O)[C@@H](O)[C@@H](O)CO",
+    "O=C(O)/C=C/C(=O)O",
+    "O=C(O)/C=C\\C(=O)O",
+})
+
+_PURE_EXCIPIENT_FLAT_SMILES = {
+    "CNCC(O)C(O)C(O)C(O)CO": "Meglumine",
     "O=C(O)CC(O)(CC(=O)O)C(=O)O": "Citric Acid",
-    "O=C(O)[C@H](O)[C@@H](O)C(=O)O": "Tartaric Acid",
-    "O=C(O)[C@@H](O)[C@H](O)C(=O)O": "Tartaric Acid",
     "O=C(O)C(O)C(O)C(=O)O": "Tartaric Acid",
+    "O=C(O)c1cc2ccccc2c(Cc2c(O)c(C(=O)O)cc3ccccc23)c1O": "Pamoic Acid",
 }
 
 
-def _is_known_counterion(smiles: str) -> bool:
-    return smiles in _COMMON_COUNTERION_SMILES or "c1cc2ccccc2c(Cc2" in smiles
+def _flat_uncharged_smiles(mol) -> str:
+    """Return uncharged, stereochemistry-free canonical SMILES for counterion/excipient matching."""
+    from rdkit import Chem
+    try:
+        from rdkit.Chem.MolStandardize import rdMolStandardize
+        mol = rdMolStandardize.Uncharger().uncharge(mol)
+    except Exception:
+        pass
+    return Chem.MolToSmiles(mol, canonical=True, isomericSmiles=False, kekuleSmiles=False)
+
+
+def detect_pure_excipient(smiles: str):
+    """Return excipient name if query SMILES is a standalone counterion/excipient, else None."""
+    s = smiles.strip()
+    try:
+        from rdkit import Chem
+        mol = Chem.MolFromSmiles(s)
+        if mol is not None:
+            return _PURE_EXCIPIENT_FLAT_SMILES.get(_flat_uncharged_smiles(mol))
+    except Exception:
+        pass
+    flat = re.sub(r"\[C@+H\]", "C", s).replace("/", "").replace("\\", "")
+    return _PURE_EXCIPIENT_FLAT_SMILES.get(s) or _PURE_EXCIPIENT_FLAT_SMILES.get(flat)
+
+
+def _has_organic_carbon_regex(smiles: str) -> bool:
+    """Check whether a SMILES fragment contains carbon without misclassifying Cl/Ca/Cu/Co/Cs."""
+    return bool(_SMILES_CARBON_RE.search(smiles))
 
 
 def _count_smiles_heavy_atoms(smiles: str) -> int:
@@ -106,10 +159,11 @@ def _count_smiles_heavy_atoms(smiles: str) -> int:
 def strip_salt_parent_smiles(smiles: str) -> str:
     """Return the active parent fragment from a multi-fragment salt SMILES.
 
-    Filters out known organic/inorganic counterions (including large counterions
-    such as pamoic acid that exceed the active drug in heavy-atom count) before
-    selecting the largest organic heavy-atom fragment. Uses RDKit when available
-    and falls back to heavy-atom regex counting otherwise.
+    Filters out known organic/inorganic counterions (including charged ions and
+    large counterions such as pamoic, mucic, saccharic, or gluconic acid that
+    can exceed the active drug in heavy-atom count) before selecting the largest
+    organic heavy-atom fragment. Uses RDKit when available and falls back to
+    regex-based carbon and heavy-atom counting otherwise.
     """
     smiles = smiles.strip()
     if "." not in smiles:
@@ -122,27 +176,33 @@ def strip_salt_parent_smiles(smiles: str) -> str:
         if mol is not None:
             frags = Chem.GetMolFrags(mol, asMols=True, sanitizeFrags=True)
             if frags:
-                canon_frags = [
-                    (f, Chem.MolToSmiles(f, canonical=True, kekuleSmiles=False))
-                    for f in frags
-                ]
-                non_ci = [(f, s) for f, s in canon_frags if not _is_known_counterion(s)]
+                canon_frags = []
+                for f in frags:
+                    canon_sm = Chem.MolToSmiles(f, canonical=True, kekuleSmiles=False)
+                    flat_sm = _flat_uncharged_smiles(f)
+                    has_c = any(a.GetAtomicNum() == 6 for a in f.GetAtoms())
+                    is_ci = (not has_c) or (flat_sm in _COMMON_COUNTERION_FLAT_SMILES)
+                    canon_frags.append((f, canon_sm, has_c, is_ci))
+                non_ci = [item for item in canon_frags if not item[3]]
                 pool = non_ci if non_ci else canon_frags
-                parent_mol, parent_sm = max(
+                parent = max(
                     pool,
                     key=lambda item: (
-                        1 if any(a.GetAtomicNum() == 6 for a in item[0].GetAtoms()) else 0,
+                        1 if item[2] else 0,
                         item[0].GetNumHeavyAtoms(),
                         Descriptors.MolWt(item[0]),
                     ),
                 )
-                return parent_sm
+                return parent[1]
     except Exception:
         pass
     frags = [f for f in smiles.split(".") if f]
-    non_ci = [f for f in frags if not _is_known_counterion(f)]
+    non_ci = [f for f in frags if f not in _FALLBACK_COUNTERION_SMILES and _has_organic_carbon_regex(f)]
     pool = non_ci if non_ci else frags
-    return max(pool, key=lambda f: (1 if ("c" in f.lower()) else 0, _count_smiles_heavy_atoms(f), len(f)))
+    return max(
+        pool,
+        key=lambda f: (1 if _has_organic_carbon_regex(f) else 0, _count_smiles_heavy_atoms(f), len(f)),
+    )
 
 PREAMBLE = (
     "Examine how the single-cell sample, captured in 'Source:', responds "
@@ -302,6 +362,12 @@ def main():
     p.add_argument("--hpa-cell-type", default="", help="HPA primary human cell type (e.g. 'macrophages', 'vascular endothelial cells')")
     p.add_argument("--lc-state", action="store_true", help="Apply active Long-COVID transcriptional state perturbation to HPA baseline")
     p.add_argument("--tahoe-cell-idx", type=int, default=0, help="Fallback Tahoe A549 cell index if no DepMap/HPA baseline provided")
+    p.add_argument(
+        "--device",
+        choices=["auto", "cuda", "mps", "cpu"],
+        default="auto",
+        help="Execution device (default: auto; prefers cuda, then mps, then cpu)",
+    )
     args = p.parse_args()
 
     query_smiles = args.smiles.strip()
@@ -315,9 +381,10 @@ def main():
                 "[warning] Multi-fragment salt SMILES detected; pass --strip-salt to isolate the active parent fragment.",
                 file=sys.stderr,
             )
-    if query_smiles in _PURE_EXCIPIENT_SMILES:
+    excipient_name = detect_pure_excipient(query_smiles)
+    if excipient_name:
         print(
-            f"[warning] Query SMILES matches pure excipient/counterion ({_PURE_EXCIPIENT_SMILES[query_smiles]}); verify this is not a leftover salt fragment.",
+            f"[warning] Query SMILES matches pure excipient/counterion ({excipient_name}); verify this is not a leftover salt fragment.",
             file=sys.stderr,
         )
 
@@ -336,14 +403,30 @@ def main():
         sig=sig,
     )
     tokenizer = AutoTokenizer.from_pretrained(str(model_path))
-    if torch.cuda.is_available():
-        device = "cuda"
-        dtype = torch.bfloat16
-    elif hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
-        device = "mps"
-        dtype = torch.bfloat16
+    if args.device == "auto":
+        if torch.cuda.is_available():
+            device = "cuda"
+        elif hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+            device = "mps"
+        else:
+            device = "cpu"
     else:
-        device = "cpu"
+        device = args.device
+
+    if device == "cuda":
+        dtype = torch.bfloat16
+    elif device == "mps":
+        # Guard bfloat16 on MPS (requires macOS 14+ & PyTorch >= 2.3); fall back to float32 if unsupported.
+        try:
+            _ = torch.zeros(1, device="mps", dtype=torch.bfloat16)
+            dtype = torch.bfloat16
+        except Exception:
+            dtype = torch.float32
+        print(
+            f"[note] Running on Apple MPS ({dtype}); Metal kernels are best-effort and may show minor ULP drift vs CUDA BF16.",
+            file=sys.stderr,
+        )
+    else:
         dtype = torch.float32
     model = AutoModelForCausalLM.from_pretrained(str(model_path), dtype=dtype).to(device).eval()
 
