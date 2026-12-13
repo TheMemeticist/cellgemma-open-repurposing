@@ -47,6 +47,56 @@ _SMILES_HEAVY_ATOM_RE = re.compile(
     r"Cl|Br|Si|Na|Ca|Mg|Zn|Fe|Bi|Al|Li|Se|As|Pt|Au|Ag|Gd|Ba|Sr|Mn|Cu|Co|Ni|Ti|Zr|Hg|Pb|Sn|Sb|Te|[BCNOPSFIbcnops]"
 )
 
+_COMMON_COUNTERION_SMILES = frozenset({
+    # Large organic counterions that can exceed the active parent in heavy-atom count
+    "O=C(O)c1cc2ccccc2c(Cc2c(O)c(C(=O)O)cc3ccccc23)c1O",  # pamoic / embonic acid
+    "O=C([O-])c1cc2ccccc2c(Cc2c(O)c(C(=O)[O-])cc3ccccc23)c1O",  # pamoate dianion
+    # Common organic salt counterions
+    "O=C(O)[C@H](O)[C@@H](O)C(=O)O",  # L-tartaric acid
+    "O=C(O)[C@@H](O)[C@H](O)C(=O)O",  # D-tartaric acid
+    "O=C(O)C(O)C(O)C(=O)O",  # tartaric acid (achiral)
+    "O=C(O)CC(O)(CC(=O)O)C(=O)O",  # citric acid
+    "CNC[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO",  # meglumine
+    "CNC[C@@H](O)[C@H](O)[C@@H](O)[C@@H](O)CO",  # meglumine enantiomer
+    "CS(=O)(=O)O",  # methanesulfonic acid (mesylate)
+    "Cc1ccc(S(=O)(=O)O)cc1",  # p-toluenesulfonic acid (tosylate)
+    "O=S(=O)(O)c1ccccc1",  # benzenesulfonic acid (besylate)
+    "O=C(O)CCC(=O)O",  # succinic acid
+    "O=C(O)/C=C/C(=O)O",  # fumaric acid
+    "O=C(O)/C=C\\C(=O)O",  # maleic acid
+    "O=C(O)C=CC(=O)O",  # fumaric / maleic acid (no stereo)
+    # Inorganic counterions, acids, halides, water, metal ions
+    "O=S(=O)(O)O",
+    "O=P(O)(O)O",
+    "Cl",
+    "Br",
+    "I",
+    "F",
+    "O",
+    "[Cl-]",
+    "[Br-]",
+    "[I-]",
+    "[Na+]",
+    "[K+]",
+    "[Li+]",
+    "[Ca+2]",
+    "[Mg+2]",
+    "[Zn+2]",
+})
+
+_PURE_EXCIPIENT_SMILES = {
+    "CNC[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO": "Meglumine",
+    "CNC[C@@H](O)[C@H](O)[C@@H](O)[C@@H](O)CO": "Meglumine",
+    "O=C(O)CC(O)(CC(=O)O)C(=O)O": "Citric Acid",
+    "O=C(O)[C@H](O)[C@@H](O)C(=O)O": "Tartaric Acid",
+    "O=C(O)[C@@H](O)[C@H](O)C(=O)O": "Tartaric Acid",
+    "O=C(O)C(O)C(O)C(=O)O": "Tartaric Acid",
+}
+
+
+def _is_known_counterion(smiles: str) -> bool:
+    return smiles in _COMMON_COUNTERION_SMILES or "c1cc2ccccc2c(Cc2" in smiles
+
 
 def _count_smiles_heavy_atoms(smiles: str) -> int:
     """Approximate heavy-atom count for a SMILES fragment without requiring RDKit."""
@@ -56,10 +106,10 @@ def _count_smiles_heavy_atoms(smiles: str) -> int:
 def strip_salt_parent_smiles(smiles: str) -> str:
     """Return the active parent fragment from a multi-fragment salt SMILES.
 
-    Uses RDKit organic heavy-atom fragment ranking when available (avoiding both
-    string-length selection and RDKit LargestFragmentChooser's implicit-hydrogen
-    tie-break, which misselects hydrogen-rich counterions like meglumine) and
-    falls back to heavy-atom regex counting when RDKit is not installed.
+    Filters out known organic/inorganic counterions (including large counterions
+    such as pamoic acid that exceed the active drug in heavy-atom count) before
+    selecting the largest organic heavy-atom fragment. Uses RDKit when available
+    and falls back to heavy-atom regex counting otherwise.
     """
     smiles = smiles.strip()
     if "." not in smiles:
@@ -72,19 +122,27 @@ def strip_salt_parent_smiles(smiles: str) -> str:
         if mol is not None:
             frags = Chem.GetMolFrags(mol, asMols=True, sanitizeFrags=True)
             if frags:
-                parent = max(
-                    frags,
-                    key=lambda f: (
-                        1 if any(a.GetAtomicNum() == 6 for a in f.GetAtoms()) else 0,
-                        f.GetNumHeavyAtoms(),
-                        Descriptors.MolWt(f),
+                canon_frags = [
+                    (f, Chem.MolToSmiles(f, canonical=True, kekuleSmiles=False))
+                    for f in frags
+                ]
+                non_ci = [(f, s) for f, s in canon_frags if not _is_known_counterion(s)]
+                pool = non_ci if non_ci else canon_frags
+                parent_mol, parent_sm = max(
+                    pool,
+                    key=lambda item: (
+                        1 if any(a.GetAtomicNum() == 6 for a in item[0].GetAtoms()) else 0,
+                        item[0].GetNumHeavyAtoms(),
+                        Descriptors.MolWt(item[0]),
                     ),
                 )
-                return Chem.MolToSmiles(parent, canonical=True, kekuleSmiles=False)
+                return parent_sm
     except Exception:
         pass
     frags = [f for f in smiles.split(".") if f]
-    return max(frags, key=lambda f: (_count_smiles_heavy_atoms(f), len(f)))
+    non_ci = [f for f in frags if not _is_known_counterion(f)]
+    pool = non_ci if non_ci else frags
+    return max(pool, key=lambda f: (1 if ("c" in f.lower()) else 0, _count_smiles_heavy_atoms(f), len(f)))
 
 PREAMBLE = (
     "Examine how the single-cell sample, captured in 'Source:', responds "
@@ -254,9 +312,14 @@ def main():
             query_smiles = stripped
         else:
             print(
-                "[warning] Multi-fragment salt SMILES detected; pass --strip-salt to isolate the largest heavy-atom parent fragment.",
+                "[warning] Multi-fragment salt SMILES detected; pass --strip-salt to isolate the active parent fragment.",
                 file=sys.stderr,
             )
+    if query_smiles in _PURE_EXCIPIENT_SMILES:
+        print(
+            f"[warning] Query SMILES matches pure excipient/counterion ({_PURE_EXCIPIENT_SMILES[query_smiles]}); verify this is not a leftover salt fragment.",
+            file=sys.stderr,
+        )
 
     repo_root = Path(__file__).resolve().parent.parent
     sig = load_signature(repo_root / "data/disease_signatures_reference.csv", args.program)
@@ -273,8 +336,15 @@ def main():
         sig=sig,
     )
     tokenizer = AutoTokenizer.from_pretrained(str(model_path))
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    dtype = torch.bfloat16 if device == "cuda" else torch.float32
+    if torch.cuda.is_available():
+        device = "cuda"
+        dtype = torch.bfloat16
+    elif hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+        device = "mps"
+        dtype = torch.bfloat16
+    else:
+        device = "cpu"
+        dtype = torch.float32
     model = AutoModelForCausalLM.from_pretrained(str(model_path), dtype=dtype).to(device).eval()
 
     tok_ids = torch.tensor([tokenizer.encode(g, add_special_tokens=False)[0] for g in genes], dtype=torch.long, device=device)
